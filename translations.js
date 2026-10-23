@@ -8,7 +8,7 @@ const translations = {
   en: {
     meta: {
       title: "Ibrahim Boré — Software Developer | Frontend & Full-Stack",
-      description: "Ibrahim Boré — Junior software developer from Mali. I build products across frontend and backend. Serious about engineering, looking for a strong team to grow with."
+      description: "Ibrahim Boré — Software developer from Mali. I build complete products across frontend and backend, with a focus on clean code, real-world impact and continuous improvement."
     },
     nav: {
       brand: "ibrahim-bore",
@@ -22,7 +22,7 @@ const translations = {
     hero: {
       eyebrow: "IBRAHIM BORÉ · SOFTWARE DEVELOPER",
       headline: "I build products,<br>not just interfaces.",
-      roleText: "Junior developer with a strong bias toward building, learning and solving real problems.",
+      roleText: "Software developer with a strong bias toward building, shipping and solving real problems.",
       badge: "Open to opportunities · Bamako, Mali · Remote",
       comment1: "// I work across frontend and backend.",
       comment2: "// Looking for an environment where I can contribute,",
@@ -48,35 +48,35 @@ const translations = {
       tabHowIWorkName: "how-i-work.js",
       
       // personal-info.js content
-      roleDoc: "Software Developer · Junior",
+      roleDoc: "Software Developer · Frontend & Full-Stack",
       locationDoc: "Bamako, Mali · Remote",
-      bioP1: "I'm Ibrahim Boré, a software developer from Mali",
-      bioP2: "at the beginning of my professional career.",
-      bioP3: "I started with the fundamentals of web development",
-      bioP4: "and gradually moved toward building complete applications",
-      bioP5: "— from interfaces to APIs, databases and backend logic.",
-      bioP6: "What I enjoy most is taking an idea, understanding the",
-      bioP7: "problem behind it, and building something people can use.",
-      bioP8: "I'm still growing technically, and I'm honest about that.",
-      bioP9: "I'm looking for an environment where I can work alongside",
-      bioP10: "experienced developers, contribute to real products,",
-      bioP11: "and become the kind of engineer people can trust.",
+      bioP1: "I'm Ibrahim Boré, a software developer from Mali.",
+      bioP2: "I build complete products — from interfaces to APIs,",
+      bioP3: "databases and backend logic — with a focus on clarity,",
+      bioP4: "performance and real-world usability.",
+      bioP5: "I work across the full stack, using the right tool",
+      bioP6: "for each layer of a product.",
+      bioP7: "What drives me is taking a real problem,",
+      bioP8: "understanding it deeply, and shipping something",
+      bioP9: "that people can actually rely on.",
+      bioP10: "I'm looking for a team working on meaningful products",
+      bioP11: "where strong engineering standards and ownership matter.",
       profileStatus: "Open to opportunities",
-      profileLevel: "Junior · Early career",
+      profileLevel: "Full-Stack · Remote",
       
       // what-i-look-for.js content
       lookingForDocTitle: "What I'm Looking For",
       lookingForDoc1: "I'm looking for more than a job title.",
-      lookingForDoc2: "I want to join a team where I can work on real products,",
-      lookingForDoc3: "solve real engineering problems and learn from people",
-      lookingForDoc4: "who are better than me. I want to be challenged.",
-      lookingForDoc5: "I want code reviews that make me better.",
-      lookingForDoc6: "I want difficult problems instead of repetitive tasks.",
-      lookingForDoc7: "I want to understand why decisions are made, not just what to code.",
-      lookingForDoc8: "And when I don't know something, I want to learn it and come back stronger.",
-      lookingForDoc9: "I'm early in my career. I'm not looking for someone to lower the bar",
-      lookingForDoc10: "because I'm junior. I'm looking for a team willing to let me",
-      lookingForDoc11: "earn my place by meeting the bar.",
+      lookingForDoc2: "I want to work on products that matter — real engineering,",
+      lookingForDoc3: "real constraints, real impact.",
+      lookingForDoc4: "A team with high standards, where feedback is direct",
+      lookingForDoc5: "and quality of work is taken seriously.",
+      lookingForDoc6: "Complex problems over repetitive tasks.",
+      lookingForDoc7: "Architectural decisions that are explained, not just handed down.",
+      lookingForDoc8: "And the space to own a feature end to end,",
+      lookingForDoc9: "from understanding the problem to shipping the solution.",
+      lookingForDoc10: "If that's the kind of environment you're building,",
+      lookingForDoc11: "let's talk.",
       
       // how-i-work.js content
       howIWorkDocTitle: "How I Work",
@@ -101,14 +101,14 @@ const translations = {
       toolsDetails: "Git · GitHub · Linux · Postman",
       deepeningTag: "@currently_deepening",
       deepeningDetails: "TypeScript · Architecture · Testing",
-      levelComfortable: "Comfortable",
-      levelInProgress: "In progress",
-      levelUsedKalanso: "Used on Kalanso",
-      levelVersionControl: "Version control",
-      levelMobileFirst: "Mobile first",
+      levelComfortable: "Proficient",
+      levelInProgress: "Applied in projects",
+      levelUsedKalanso: "Shipped on Kalanso",
+      levelVersionControl: "Daily workflow",
+      levelMobileFirst: "Mobile-first",
       levelRestApis: "REST & Services",
       levelRelational: "Relational DB",
-      levelDeepening: "Deepening actively"
+      levelDeepening: "Actively advancing"
     },
     projects: {
       sidebarTitle: "projects",
@@ -116,7 +116,7 @@ const translations = {
       sidebarContactBtn: "Let's talk",
       tabFileName: "projects-info",
       labelProject: "Project",
-      labelWhatILearned: "What I learned:",
+      labelWhatILearned: "Key engineering work:",
       btnViewProject: "view-project",
       btnViewCode: "view-code",
 
@@ -124,37 +124,37 @@ const translations = {
       sushimebkoTitle: "SUSHIMEBKO",
       sushimebkoSub: "RESTAURANT SHOWCASE WEBSITE",
       sushimebkoDesc: "A restaurant needed a web presence that matched the quality of its experience. I built a fully responsive showcase website focused on brand presentation, intuitive navigation and a polished responsive experience. The goal was to turn a real establishment into a clear, engaging digital experience.",
-      sushimebkoLearned: "Structuring a frontend project from layout to detail · working with design intent · responsive CSS without a framework",
+      sushimebkoLearned: "Full frontend architecture from layout to detail · pixel-accurate design implementation · responsive CSS without a framework",
 
       // BioArchi Mali
       bioarchiTitle: "BIOARCHI MALI",
       bioarchiSub: "ARCHITECTURE STUDIO WEBSITE",
       bioarchiDesc: "An architecture studio had no digital presence. I built a visual-first website that structures their portfolio of projects, communicates the studio's positioning and creates a coherent identity online. The challenge was making the design feel as considered as the architecture itself.",
-      bioarchiLearned: "Visual hierarchy · building around architectural content · layout systems for portfolio showcase",
+      bioarchiLearned: "Visual hierarchy design systems · content-first layout architecture · portfolio UX for professional services",
 
       // Couverture Vasseur
       couvertureTitle: "COUVERTURE VASSEUR",
       couvertureSub: "LOCAL BUSINESS WEBSITE",
-      couvertureDesc: "A roofing company needed a website that turned visitors into quote requests. I built a conversion-focused site with a clear customer journey: service discovery, trust-building content, a detailed FAQ, local service areas and a contact flow. I used Next.js for this project, which required me to learn its routing and rendering model while delivering a production-quality result.",
-      couvertureLearned: "Next.js routing and structure · UX applied to a real business objective · working with Tailwind CSS",
+      couvertureDesc: "A roofing company needed a website that converted visitors into quote requests. I built a conversion-optimized site with a structured customer journey: service pages, trust signals, a detailed FAQ, local service areas and a contact flow — deployed and live in production with Next.js.",
+      couvertureLearned: "Next.js app architecture and SSR · conversion-focused UX design · production deployment with Tailwind CSS",
 
       // Kalanso
       kalansoTitle: "KALANSO",
       kalansoSub: "MOBILE EDUCATION APP",
-      kalansoDesc: "A mobile application built with React Native to help students prepare for the Baccalauréat exam. I contributed to the UI design, worked on the user experience flows and integrated backend features using PHP, including in-app purchase integration.",
-      kalansoLearned: "React Native components and navigation · mobile UX patterns · integrating payment features · working on a product that went live on the Play Store",
+      kalansoDesc: "A mobile application built with React Native to help students prepare for the Baccalauréat exam. I designed the UI, architected the user experience flows and integrated backend features with PHP, including in-app purchase systems. The app shipped to the Play Store and reached real users.",
+      kalansoLearned: "React Native architecture and navigation · mobile UX design · payment integration · end-to-end mobile product shipped to production",
 
       // PrepaBac-Quizz
       prepabacTitle: "PREPABAC-QUIZZ",
       prepabacSub: "INTERACTIVE QUIZ PLATFORM",
       prepabacDesc: "Students preparing for the Bac had no simple way to test themselves online. I built an interactive quiz platform that generates question sets by subject, calculates scores in real time, shows a pass percentage and displays step-by-step explanations. All logic was written in vanilla JavaScript without any framework.",
-      prepabacLearned: "Managing complex state in vanilla JS · building real interactive logic · writing reusable components without a framework",
+      prepabacLearned: "Complex state management in vanilla JS · real-time scoring algorithms · reusable component architecture without a framework",
 
       // Lire pour exister
       lireTitle: "LIRE POUR EXISTER",
       lireSub: "LITERARY ASSOCIATION WEBSITE",
       lireDesc: "A literary association needed a clean, culturally appropriate web presence. I built a polished showcase site with careful attention to typography, readability and subtle CSS animations. The goal was to let the writing and mission speak, without the design getting in the way.",
-      lireLearned: "Typography as design · CSS animations · designing for content that has meaning",
+      lireLearned: "Editorial typography systems · CSS animation choreography · content-driven design for mission-led organisations",
 
       // Portfolio
       portfolioTitle: "PORTFOLIO",
@@ -166,7 +166,7 @@ const translations = {
       sidebarTitle: "contacts",
       sidebarAvatarCaption: "// Let's build something.",
       tabFileName: "contact-form.js",
-      formIntro: "// If you're building something and need a junior developer who is serious about the work — I'd be glad to talk.",
+      formIntro: "// If you're building something serious and looking for a developer who ships clean, reliable work — I'd be glad to talk.",
       labelName: "_name:",
       labelEmail: "_email:",
       labelMessage: "_message:",
@@ -194,7 +194,7 @@ const translations = {
   fr: {
     meta: {
       title: "Ibrahim Boré — Développeur Logiciel | Frontend & Full-Stack",
-      description: "Ibrahim Boré — Développeur logiciel junior basé au Mali. Je développe des produits frontend et backend avec rigueur et enthousiasme. À la recherche d'une équipe solide."
+      description: "Ibrahim Boré — Développeur logiciel basé au Mali. Je conçois des produits complets frontend et backend, avec une exigence constante sur la qualité du code et l'impact réel."
     },
     nav: {
       brand: "ibrahim-bore",
@@ -208,7 +208,7 @@ const translations = {
     hero: {
       eyebrow: "IBRAHIM BORÉ · DÉVELOPPEUR LOGICIEL",
       headline: "Je construis des produits,<br>pas seulement des interfaces.",
-      roleText: "Développeur junior avec une forte volonté de construire, d'apprendre et de résoudre de vrais problèmes.",
+      roleText: "Développeur logiciel avec une forte exigence de construction, de livraison et de résolution de problèmes réels.",
       badge: "À l'écoute d'opportunités · Bamako, Mali · Distanciel",
       comment1: "// Je travaille sur le frontend et le backend.",
       comment2: "// À la recherche d'un environnement où contribuer,",
@@ -234,35 +234,35 @@ const translations = {
       tabHowIWorkName: "ma-methode.js",
       
       // personal-info.js content
-      roleDoc: "Développeur Logiciel · Junior",
+      roleDoc: "Développeur Logiciel · Frontend & Full-Stack",
       locationDoc: "Bamako, Mali · Distanciel",
-      bioP1: "Je m'appelle Ibrahim Boré, développeur logiciel au Mali",
-      bioP2: "au début de ma carrière professionnelle.",
-      bioP3: "J'ai commencé par les fondamentaux du développement web",
-      bioP4: "pour évoluer vers la conception d'applications complètes",
-      bioP5: "— des interfaces aux API, bases de données et logiques métier.",
-      bioP6: "Ce qui me passionne, c'est de comprendre un problème réel",
-      bioP7: "et de le transformer en un outil fiable et utile au quotidien.",
-      bioP8: "Je continue d'apprendre chaque jour, avec honnêteté et rigueur.",
-      bioP9: "Je cherche un environnement stimulant pour collaborer avec",
-      bioP10: "des ingénieurs chevronnés, bâtir des produits solides",
-      bioP11: "et devenir un développeur de confiance sur des défis complexes.",
+      bioP1: "Je m'appelle Ibrahim Boré, développeur logiciel au Mali.",
+      bioP2: "Je conçois des produits complets — des interfaces aux API,",
+      bioP3: "bases de données et logiques métier — avec une exigence",
+      bioP4: "constante sur la clarté, la performance et l'utilisabilité.",
+      bioP5: "Je travaille sur l'ensemble de la stack, en choisissant",
+      bioP6: "le bon outil pour chaque couche du produit.",
+      bioP7: "Ce qui me motive, c'est de saisir un vrai problème,",
+      bioP8: "de le comprendre en profondeur et de livrer quelque chose",
+      bioP9: "sur lequel les utilisateurs peuvent compter.",
+      bioP10: "Je recherche une équipe qui travaille sur des produits ambitieux",
+      bioP11: "où la qualité d'ingénierie et la responsabilité font la différence.",
       profileStatus: "À l'écoute d'opportunités",
-      profileLevel: "Junior · Début de carrière",
+      profileLevel: "Full-Stack · Distanciel",
       
       // what-i-look-for.js content
       lookingForDocTitle: "Ce Que Je Recherche",
       lookingForDoc1: "Je recherche bien plus qu'un simple intitulé de poste.",
-      lookingForDoc2: "Je veux rejoindre une équipe où travailler sur de vrais produits,",
-      lookingForDoc3: "résoudre des problématiques d'ingénierie réelles et progresser",
-      lookingForDoc4: "au contact de développeurs plus aguerris que moi.",
-      lookingForDoc5: "J'ai envie de relever des défis exigeants.",
-      lookingForDoc6: "Je recherche des revues de code qui me fassent progresser.",
-      lookingForDoc7: "Des problèmes techniques stimulants plutôt que des tâches répétitives.",
-      lookingForDoc8: "Comprendre le sens des choix d'architecture, pas seulement coder.",
-      lookingForDoc9: "Et face à une zone d'ombre, approfondir et revenir avec du concret.",
-      lookingForDoc10: "Je débute ma carrière : je ne demande pas que l'on baisse la barre,",
-      lookingForDoc11: "mais qu'on me donne l'opportunité de la franchir.",
+      lookingForDoc2: "Je veux travailler sur des produits qui comptent — ingénierie réelle,",
+      lookingForDoc3: "contraintes réelles, impact concret.",
+      lookingForDoc4: "Une équipe avec des standards élevés, où le feedback est direct",
+      lookingForDoc5: "et la qualité du travail prise au sérieux.",
+      lookingForDoc6: "Des problèmes complexes plutôt que des tâches répétitives.",
+      lookingForDoc7: "Des décisions d'architecture expliquées, pas seulement appliquées.",
+      lookingForDoc8: "Et la capacité de porter une fonctionnalité de bout en bout,",
+      lookingForDoc9: "de la compréhension du besoin à la mise en production.",
+      lookingForDoc10: "Si c'est l'environnement que vous construisez,",
+      lookingForDoc11: "parlons-en.",
       
       // how-i-work.js content
       howIWorkDocTitle: "Ma Méthode De Travail",
@@ -287,14 +287,14 @@ const translations = {
       toolsDetails: "Git · GitHub · Linux · Postman",
       deepeningTag: "@approfondissement",
       deepeningDetails: "TypeScript · Architecture · Tests",
-      levelComfortable: "Solide & Maîtrisé",
-      levelInProgress: "En progression",
-      levelUsedKalanso: "Utilisé sur Kalanso",
-      levelVersionControl: "Gestion de version",
-      levelMobileFirst: "Mobile First",
+      levelComfortable: "Maîtrisé",
+      levelInProgress: "Appliqué en projets",
+      levelUsedKalanso: "Livré sur Kalanso",
+      levelVersionControl: "Flux quotidien",
+      levelMobileFirst: "Mobile-first",
       levelRestApis: "REST & Services",
       levelRelational: "Bases relationnelles",
-      levelDeepening: "Apprentissage actif"
+      levelDeepening: "Approfondissement actif"
     },
     projects: {
       sidebarTitle: "projets",
@@ -302,7 +302,7 @@ const translations = {
       sidebarContactBtn: "Me contacter",
       tabFileName: "infos-projets",
       labelProject: "Projet",
-      labelWhatILearned: "Ce que j'ai appris :",
+      labelWhatILearned: "Travail d'ingénierie clé :",
       btnViewProject: "voir-le-projet",
       btnViewCode: "voir-le-code",
 
@@ -310,37 +310,37 @@ const translations = {
       sushimebkoTitle: "SUSHIMEBKO",
       sushimebkoSub: "SITE VITRINE DE RESTAURANT",
       sushimebkoDesc: "Conception d'un site vitrine sur mesure pour un restaurant, axé sur la valorisation de la marque, la clarté du menu et une navigation fluide. L'objectif était de traduire l'expérience du lieu physique en une présence web soignée, dynamique et responsive.",
-      sushimebkoLearned: "Structuration d'un projet frontend de la maquette au détail · fidélité à l'intention visuelle · CSS responsive pur sans framework",
+      sushimebkoLearned: "Architecture frontend complète de la maquette au pixel · implémentation fidèle du design · CSS responsive sans framework",
 
       // BioArchi Mali
       bioarchiTitle: "BIOARCHI MALI",
       bioarchiSub: "SITE D'AGENCE D'ARCHITECTURE",
       bioarchiDesc: "Création du site d'un cabinet d'architecture sans présence web préalable. Mise en valeur de leur portfolio de réalisations, communication claire du positionnement du studio et création d'une identité visuelle cohérente et responsive.",
-      bioarchiLearned: "Hiérarchie visuelle · valorisation de contenus architecturaux · conception de mises en page pour portfolios",
+      bioarchiLearned: "Systèmes de hiérarchie visuelle · architecture de mise en page orientée contenu · UX portfolio pour services professionnels",
 
       // Couverture Vasseur
       couvertureTitle: "COUVERTURE VASSEUR",
       couvertureSub: "SITE D'ENTREPRISE ARTISANALE",
-      couvertureDesc: "Développement d'un site orienté conversion pour une entreprise artisanale de couverture : présentation des prestations, éléments de réassurance, foire aux questions, zones d'intervention et formulaire de demande de devis. Projet réalisé avec Next.js pour allier performance, SEO et structure moderne.",
-      couvertureLearned: "Routage et architecture Next.js · UX orientée conversion client · intégration avec Tailwind CSS",
+      couvertureDesc: "Développement d'un site orienté conversion pour une entreprise artisanale de couverture : pages de prestations structurées, éléments de réassurance, FAQ détaillée, zones d'intervention et formulaire de devis — déployé et livré en production avec Next.js.",
+      couvertureLearned: "Architecture Next.js avec SSR · UX de conversion client · déploiement production avec Tailwind CSS",
 
       // Kalanso
       kalansoTitle: "KALANSO",
       kalansoSub: "APPLICATION MOBILE ÉDUCATIVE",
-      kalansoDesc: "Application mobile conçue avec React Native pour accompagner les lycéens dans leurs révisions du Baccalauréat. Contribution au design d'interface, optimisation des parcours utilisateurs et intégration des fonctionnalités backend en PHP avec achats in-app.",
-      kalansoLearned: "Composants et navigation React Native · ergonomie mobile · intégration de modules de paiement · produit mis en production sur le Play Store",
+      kalansoDesc: "Application mobile conçue avec React Native pour accompagner les lycéens dans leurs révisions du Baccalauréat. Conception de l'interface, architecture des parcours utilisateurs et intégration backend en PHP avec système d'achats in-app. L'application a été mise en production sur le Play Store et a atteint de vrais utilisateurs.",
+      kalansoLearned: "Architecture React Native et navigation · design UX mobile · intégration de paiement · produit mobile livré en production",
 
       // PrepaBac-Quizz
       prepabacTitle: "PREPABAC-QUIZZ",
       prepabacSub: "PLATEFORME DE QUIZ INTERACTIF",
       prepabacDesc: "Plateforme interactive de révision du Bac permettant aux étudiants de tester leurs connaissances par matière, avec calcul de score instantané, taux de réussite et explications détaillées étape par étape. Entièrement développé en JavaScript vanilla sans framework.",
-      prepabacLearned: "Gestion d'état complexe en JavaScript vanilla · logique interactive et algorithmes de score · écriture de composants réutilisables",
+      prepabacLearned: "Gestion d'état complexe en JavaScript vanilla · algorithmes de score en temps réel · architecture de composants réutilisables sans framework",
 
       // Lire pour exister
       lireTitle: "LIRE POUR EXISTER",
       lireSub: "SITE D'ASSOCIATION CULTURELLE",
       lireDesc: "Site vitrine pour une association littéraire avec un soin particulier porté à la typographie, à la lisibilité éditoriale et aux micro-animations CSS pour mettre en avant la mission de l'organisation sans artifice superflu.",
-      lireLearned: "Typographie au service du sens · animations CSS immersives · mise en valeur d'un contenu éditorial engageant",
+      lireLearned: "Systèmes typographiques éditoriaux · chorégraphie d'animations CSS · design au service du contenu pour une organisation culturelle",
 
       // Portfolio
       portfolioTitle: "PORTFOLIO",
@@ -352,7 +352,7 @@ const translations = {
       sidebarTitle: "contacts",
       sidebarAvatarCaption: "// Construisons ensemble.",
       tabFileName: "contact-form.js",
-      formIntro: "// Si vous développez un produit et recherchez un développeur junior investi, curieux et rigoureux — je serai ravi d'échanger.",
+      formIntro: "// Si vous développez quelque chose de sérieux et recherchez un développeur qui livre un code propre et fiable — je serai ravi d'échanger.",
       labelName: "_nom :",
       labelEmail: "_email :",
       labelMessage: "_message :",
