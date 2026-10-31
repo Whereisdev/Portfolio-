@@ -1,1063 +1,820 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ibrahim Boré — Junior software developer from Mali. I build products across frontend and backend. Serious about engineering, looking for a strong team to grow with.">
-  <meta property="og:title" content="Ibrahim Boré — Software Developer | Frontend & Full-Stack">
-  <meta property="og:description" content="Ibrahim Boré — Junior software developer from Mali. I build products across frontend and backend. Serious about engineering, looking for a strong team to grow with.">
+  <meta name="description" content="Ibrahim Boré — Développeur fullstack junior. Je conçois des expériences web utiles et complètes, du front-end au back-end.">
+  <meta property="og:title" content="Ibrahim Boré — Portfolio Développeur Full-Stack Junior">
+  <meta property="og:description" content="Ibrahim Boré — Développeur fullstack junior. Je conçois des expériences web utiles et complètes, du front-end au back-end.">
   <meta property="og:type" content="website">
-  <title>Ibrahim Boré — Software Developer | Frontend & Full-Stack</title>
+  <title>Ibrahim Boré — Développeur Full-Stack Junior | Portfolio</title>
   
-  <!-- Polices Google : Fira Code pour le style IDE / Code, et Inter pour la typographie -->
+  <!-- Polices Google : IBM Plex Mono (machine à écrire/étiquettes), Source Sans 3 (lecture claire), Caveat (notes manuscrites) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Cadre principal de la fenêtre IDE -->
-  <div class="ide-window" id="ideWindow">
-    
-    <!-- Barre de navigation supérieure (Tabs) -->
-    <header class="ide-header">
-      <div class="header-brand">
-        <span class="brand-title" data-i18n="nav.brand">ibrahim-bore</span>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" data-i18n-aria="nav.mobileMenuAria">
-          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+  <!-- Calque d'éclairage : Faisceau chaud de lampe de bureau -->
+  <div class="lamp-light-overlay" id="lampOverlay" aria-hidden="true"></div>
+
+  <!-- Canvas des poussières en suspension dans le faisceau -->
+  <canvas id="dustCanvas" aria-hidden="true"></canvas>
+
+  <div class="desk-container">
+
+    <!-- ====================================================================
+         EN-TÊTE ARCHIVE & NAVIGATION DU BUREAU
+         ==================================================================== -->
+    <header class="archive-header">
+      <div class="header-left">
+        <span class="case-stamp" data-i18n="nav.stamp">DOSSIER 001</span>
+        <div class="candidate-brand">
+          <span class="candidate-name" data-i18n="nav.name">IBRAHIM BORÉ</span>
+          <span class="candidate-role" data-i18n="nav.role">DÉVELOPPEUR FULLSTACK JUNIOR // DES IDÉES EN SITES WEB</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="navTabs" aria-label="Navigation principale">
+        <button class="tab-btn active" data-tab="hello" id="tab-hello">
+          <span data-i18n="nav.tabHello">Accueil</span>
+        </button>
+        <button class="tab-btn" data-tab="about" id="tab-about">
+          <span data-i18n="nav.tabAbout">À propos</span>
+        </button>
+        <button class="tab-btn" data-tab="projects" id="tab-projects">
+          <span data-i18n="nav.tabProjects">Projets</span>
+        </button>
+        <button class="tab-btn" data-tab="skills" id="tab-skills">
+          <span data-i18n="nav.tabSkills">Compétences</span>
+        </button>
+        <button class="tab-btn" data-tab="contact" id="tab-contact">
+          <span data-i18n="nav.tabContact">Contact</span>
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <!-- Switcher bilingue FR / EN -->
+        <div class="lang-switcher" role="group" aria-label="Sélection de langue">
+          <button type="button" class="lang-btn active" data-lang="fr" aria-pressed="true" aria-label="Français">FR</button>
+          <span class="lang-divider">/</span>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
       </div>
-
-      <nav class="nav-tabs" id="navTabs">
-        <button class="tab-btn active" data-tab="hello" id="tab-hello">
-          <span class="tab-label" data-i18n="nav.tabHello">_hello</span>
-        </button>
-        <button class="tab-btn" data-tab="about" id="tab-about">
-          <span class="tab-label" data-i18n="nav.tabAbout">_about-me</span>
-        </button>
-        <button class="tab-btn" data-tab="projects" id="tab-projects">
-          <span class="tab-label" data-i18n="nav.tabProjects">_projects</span>
-        </button>
-      </nav>
-
-      <div class="header-right">
-        <!-- Language Switcher (EN | FR) -->
-        <div class="lang-switcher" role="group" aria-label="Language selection" data-i18n-aria="nav.langSwitchAria">
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
-          <span class="lang-divider">/</span>
-          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button>
-        </div>
-
-        <button class="tab-btn contact-tab-btn" data-tab="contact" id="tab-contact">
-          <span class="tab-label" data-i18n="nav.tabContact">_contact-me</span>
-        </button>
-      </div>
     </header>
 
-    <!-- Conteneur principal des vues -->
-    <main class="ide-workspace">
+    <!-- ====================================================================
+         CONTENU PRINCIPAL : LES 5 SECTIONS DU PORTFOLIO
+         ==================================================================== -->
+    <main>
 
-      <!-- ============================================ -->
-      <!-- SECTION 1 : _HELLO (Accueil / Hero)          -->
-      <!-- ============================================ -->
-      <section class="tab-view active" id="view-hello">
-        <div class="glow-bg glow-cyan"></div>
-        <div class="glow-bg glow-purple"></div>
+      <!-- ------------------------------------------------------------------
+           1. ACCUEIL — COUVERTURE DU DOSSIER DE CANDIDATURE
+           ------------------------------------------------------------------ -->
+      <section class="tab-view active" id="view-hello" aria-labelledby="home-heading">
+        <div class="folder-cover-wrap">
+          <div class="dossier-folder">
+            <div class="dossier-tab-header" data-i18n="home.tabHeader">DOSSIER DE CANDIDATURE — 2025</div>
+            
+            <div class="dossier-inner-sheet">
+              <div class="dossier-grid">
+                
+                <div class="dossier-main-col">
+                  <span class="dossier-badge-category" data-i18n="home.badge">DOSSIER DE CANDIDATURE</span>
+                  <h1 class="dossier-title" id="home-heading" data-i18n-html="home.title">
+                    Je construis des expériences web <span class="highlight-red">utiles.</span>
+                  </h1>
+                  
+                  <p class="dossier-subtitle" data-i18n="home.subtitle">
+                    Portfolio d'Ibrahim Boré — Développeur fullstack junior
+                  </p>
+                  
+                  <p class="dossier-intro-text" data-i18n="home.intro">
+                    Junior avec une réelle volonté de concevoir, apprendre et résoudre des problématiques concrètes. 
+                    Je travaille sur l'ensemble de la chaîne, du front-end aux API et bases de données, à la recherche 
+                    d'une équipe solide pour progresser.
+                  </p>
 
-        <div class="hero-container">
-          <div class="hero-content">
-            <p class="hero-subtitle-code" data-i18n="hero.eyebrow">IBRAHIM BORÉ · SOFTWARE DEVELOPER</p>
-            <h1 class="hero-name" data-i18n-html="hero.headline">I build products,<br>not just interfaces.</h1>
-            <p class="hero-role">
-              <span class="prompt-arrow">&gt;</span> 
-              <span data-i18n="hero.roleText">Junior developer with a strong bias toward building, learning and solving real problems.</span> 
-              <span class="role-badge" data-i18n="hero.badge">Open to opportunities · Bamako, Mali · Remote</span>
-            </p>
+                  <div class="dossier-actions">
+                    <button type="button" class="btn-stamp-primary" onclick="switchTab('projects')">
+                      <span data-i18n="home.btnProjects">Explorer mes projets</span>
+                      <span>→</span>
+                    </button>
+                    <a href="mailto:ibore21@gmail.com?subject=Demande%20de%20CV%20-%20Ibrahim%20Bor%C3%A9" class="btn-stamp-secondary">
+                      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                      <span data-i18n="home.btnCv">Consulter mon CV</span>
+                    </a>
+                  </div>
 
-            <div class="hero-code-block">
-              <p class="code-comment" data-i18n="hero.comment1">// I work across frontend and backend.</p>
-              <p class="code-comment" data-i18n="hero.comment2">// Looking for an environment where I can contribute,</p>
-              <p class="code-comment" data-i18n="hero.comment3">// learn from experienced engineers and grow through real-world engineering.</p>
-              <div class="code-line">
-                <span class="syntax-keyword">const</span> <span class="syntax-variable">github</span> = <a href="https://github.com/Whereisdev" target="_blank" rel="noopener noreferrer" class="syntax-string">"github.com/Whereisdev"</a>;
+                  <div class="postit-note">
+                    <div class="scotch-tape"></div>
+                    <span data-i18n="home.postit">Curieux, rigoureux, en apprentissage continu</span>
+                  </div>
+                </div>
+
+                <aside class="dossier-aside">
+                  <!-- Photo Polaroid avec trombone -->
+                  <div class="polaroid-frame">
+                    <div class="paperclip" aria-hidden="true"></div>
+                    <img src="avatar1.png" alt="Photo Ibrahim Boré" class="polaroid-img" width="300" height="250">
+                    <p class="polaroid-caption" data-i18n="home.polaroidCaption">Toujours apprendre, toujours construire</p>
+                  </div>
+
+                  <!-- Fiche d'axes forts -->
+                  <div class="keywords-card">
+                    <div class="keywords-card-title" data-i18n="home.focusTitle">VALEURS &amp; MÉTHODE</div>
+                    <p class="keywords-list" data-i18n-html="home.focusList">
+                      • DÉVELOPPEMENT WEB<br>
+                      • CLARTÉ &amp; ERGONOMIE<br>
+                      • RÉSOLUTION DE PROBLÈMES<br>
+                      • TRAVAIL EN ÉQUIPE<br>
+                      • APPRENTISSAGE RÉGULIER
+                    </p>
+                  </div>
+
+                  <!-- Post-it jaune de citation -->
+                  <div class="postit-quote">
+                    <span data-i18n="home.quote">« Des projets d'aujourd'hui pour un meilleur avenir. »</span>
+                  </div>
+                </aside>
+
               </div>
-              <div class="code-line">
-                <span class="syntax-keyword">const</span> <span class="syntax-variable">linkedIn</span> = <a href="https://www.linkedin.com/in/ibrahim-bore-3867b8328" target="_blank" rel="noopener noreferrer" class="syntax-string">"linkedin.com/in/ibrahim-bore"</a>;
-              </div>
-              <div class="code-line">
-                <span class="syntax-keyword">const</span> <span class="syntax-variable">email</span> = <a href="mailto:ibore21@gmail.com" class="syntax-string">"ibore21@gmail.com"</a>;
-              </div>
-            </div>
 
-            <div class="hero-actions">
-              <button class="btn-ide btn-primary" onclick="switchTab('projects')">
-                <span data-i18n="hero.btnWork">View my work</span>
-                <span class="btn-arrow">→</span>
-              </button>
-              <button class="btn-ide btn-secondary" onclick="switchTab('contact')">
-                <span data-i18n="hero.btnTalk">Let's talk</span>
-              </button>
-            </div>
-          </div>
+              <!-- Bandeau de projets sélectionnés rapides -->
+              <div class="selected-works-strip">
+                <div class="strip-title-row">
+                  <h2 class="strip-heading" data-i18n="home.stripTitle">PROJETS SÉLECTIONNÉS</h2>
+                  <span class="strip-sub" data-i18n="home.stripSub">DES IDÉES CONCRÈTES, DU CODE EN PRODUCTION</span>
+                </div>
 
-          <div class="hero-avatar-wrapper">
-            <div class="avatar-halo"></div>
-            <div class="avatar-circle">
-              <img src="avatar1.png" alt="Avatar Ibrahim Boré" class="avatar-img" width="340" height="340">
+                <div class="strip-grid">
+                  <!-- Projet 1 -->
+                  <div class="strip-item-card" onclick="openProjectDetail('sushimebko')">
+                    <div class="strip-thumb-wrap">
+                      <img src="Sushitimebko.png" alt="Sushimebko" loading="lazy">
+                    </div>
+                    <h3 class="strip-card-title">SUSHIMEBKO</h3>
+                    <p class="strip-card-desc" data-i18n="home.p1desc">Site vitrine de restaurant axé sur la valorisation de la marque et la clarté du menu.</p>
+                    <div class="strip-card-techs">
+                      <span class="tech-tag-mini">React</span>
+                      <span class="tech-tag-mini">Responsive</span>
+                      <span class="tech-tag-mini">CSS</span>
+                    </div>
+                  </div>
+
+                  <!-- Projet 2 -->
+                  <div class="strip-item-card" onclick="openProjectDetail('bioarchi')">
+                    <div class="strip-thumb-wrap">
+                      <img src="bioarchi.png" alt="BioArchi Mali" loading="lazy">
+                    </div>
+                    <h3 class="strip-card-title">BIOARCHI MALI</h3>
+                    <p class="strip-card-desc" data-i18n="home.p2desc">Site vitrine pour studio d'architecture, structurant un portfolio de projets soigné.</p>
+                    <div class="strip-card-techs">
+                      <span class="tech-tag-mini">HTML/CSS</span>
+                      <span class="tech-tag-mini">JavaScript</span>
+                      <span class="tech-tag-mini">Portfolio</span>
+                    </div>
+                  </div>
+
+                  <!-- Projet 3 -->
+                  <div class="strip-item-card" onclick="openProjectDetail('couverture-vasseur')">
+                    <div class="strip-thumb-wrap">
+                      <img src="couvreur-vasseur.png" alt="Couverture Vasseur" loading="lazy">
+                    </div>
+                    <h3 class="strip-card-title">COUVERTURE VASSEUR</h3>
+                    <p class="strip-card-desc" data-i18n="home.p3desc">Site d'artisan couvreur optimisé pour la conversion et la demande de devis en ligne.</p>
+                    <div class="strip-card-techs">
+                      <span class="tech-tag-mini">Next.js</span>
+                      <span class="tech-tag-mini">Tailwind CSS</span>
+                      <span class="tech-tag-mini">UX</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
       </section>
 
 
-      <!-- ============================================ -->
-      <!-- SECTION 2 : _ABOUT-ME                        -->
-      <!-- ============================================ -->
-      <section class="tab-view" id="view-about">
-        <div class="split-layout">
+      <!-- ------------------------------------------------------------------
+           2. À PROPOS — FICHE DE PROFIL D'ENQUÊTEUR
+           ------------------------------------------------------------------ -->
+      <section class="tab-view" id="view-about" aria-labelledby="about-heading">
+        <div class="profile-sheet">
           
-          <!-- Explorer Sidebar -->
-          <aside class="sidebar" id="aboutSidebar">
-            <div class="sidebar-activity">
-              <div class="activity-icon active" title="Explorer" data-i18n-title="about.sidebarActivityExplorer">
-                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
-                  <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
-                  <polyline points="13 2 13 9 20 9"></polyline>
-                </svg>
-              </div>
-              <div class="activity-icon" title="Contact" data-i18n-title="about.sidebarActivityContact" onclick="switchTab('contact')">
-                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-              </div>
+          <div class="profile-header-row">
+            <div class="profile-title-block">
+              <span class="profile-doc-id" data-i18n="about.docId">DOSSIER PERSONNEL // N° 437</span>
+              <h1 id="about-heading" data-i18n="about.title">Fiche de profil</h1>
+              <p class="profile-headline" data-i18n="about.headline">
+                Ibrahim Boré — Développeur fullstack junior basé à Bamako, Mali. J'aime transformer des idées concrètes en applications simples, utiles et bien pensées.
+              </p>
             </div>
-
-            <div class="sidebar-content">
-              <!-- Dossier Personal Info -->
-              <div class="tree-section open">
-                <div class="tree-header" onclick="toggleTreeSection(this)">
-                  <span class="tree-arrow">▼</span>
-                  <span class="tree-title" data-i18n="about.treePersonalInfo">personal-info</span>
-                </div>
-                <div class="tree-list">
-                  <div class="tree-item active" data-file="personal-info" onclick="selectAboutTab('bio')">
-                    <span class="folder-icon">📄</span>
-                    <span class="item-name" data-i18n="about.treeBio">bio</span>
-                  </div>
-                  <div class="tree-item" data-file="looking-for" onclick="selectAboutTab('looking-for')">
-                    <span class="folder-icon">📄</span>
-                    <span class="item-name" data-i18n="about.treeLookingFor">what-i-look-for</span>
-                  </div>
-                  <div class="tree-item" data-file="how-i-work" onclick="selectAboutTab('how-i-work')">
-                    <span class="folder-icon">📄</span>
-                    <span class="item-name" data-i18n="about.treeHowIWork">how-i-work</span>
-                  </div>
-                  <div class="tree-item" data-action="skills" onclick="selectAboutTab('skills')">
-                    <span class="folder-icon">📁</span>
-                    <span class="item-name" data-i18n="about.treeSkills">skills</span>
-                  </div>
-                  <div class="tree-subfolder open">
-                    <div class="tree-header sub" onclick="toggleSubfolder(this)">
-                      <span class="tree-arrow">▼</span>
-                      <span class="folder-icon">📁</span>
-                      <span class="item-name" data-i18n="about.treeEducation">education</span>
-                    </div>
-                    <div class="tree-sublist">
-                      <div class="tree-file">
-                        <span class="file-icon">🎓</span>
-                        <span data-i18n="about.eduAutodidact">Self-taught & Web Dev</span>
-                      </div>
-                      <div class="tree-file">
-                        <span class="file-icon">🎓</span>
-                        <span data-i18n="about.eduBac">Baccalaureate & Projects</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Dossier Contacts -->
-              <div class="tree-section open">
-                <div class="tree-header" onclick="toggleTreeSection(this)">
-                  <span class="tree-arrow">▼</span>
-                  <span class="tree-title" data-i18n="about.treeContacts">contacts</span>
-                </div>
-                <div class="tree-list">
-                  <a href="mailto:ibore21@gmail.com" class="tree-contact-link">
-                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    <span>ibore21@gmail.com</span>
-                  </a>
-                  <a href="https://github.com/Whereisdev" target="_blank" rel="noopener noreferrer" class="tree-contact-link">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                    <span>Whereisdev</span>
-                  </a>
-                  <a href="https://www.linkedin.com/in/ibrahim-bore-3867b8328" target="_blank" rel="noopener noreferrer" class="tree-contact-link">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                    <span>Ibrahim Boré</span>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Mini avatar de pause -->
-              <div class="sidebar-avatar-card">
-                <img src="avatar-skills.png" alt="Avatar focus" class="sidebar-avatar-img">
-                <p class="sidebar-avatar-caption" data-i18n="about.sidebarAvatarCaption">// Focus & Build</p>
-              </div>
-            </div>
-          </aside>
-
-          <!-- Middle Code Editor (Personal Info / Looking For / How I Work) -->
-          <div class="editor-pane">
-            <div class="editor-tabs">
-              <div class="editor-tab-item active" data-file="personal-info">
-                <span class="file-name" id="activeAboutFileName">personal-info.js</span>
-              </div>
-              <div class="editor-tab-item" data-file="looking-for">
-                <span class="file-name" data-i18n="about.tabLookingForName">what-i-look-for.js</span>
-              </div>
-              <div class="editor-tab-item" data-file="how-i-work">
-                <span class="file-name" data-i18n="about.tabHowIWorkName">how-i-work.js</span>
-              </div>
-            </div>
-
-            <div class="code-editor-content">
-              <div class="line-numbers" id="aboutLineNumbers">
-                <!-- Généré dynamiquement en JS -->
-              </div>
-              <div class="code-text" id="aboutEditorCode">
-                <!-- Rendu dynamiquement en fonction du fichier et de la langue -->
-              </div>
+            <div class="stamp-passionate" data-i18n="about.stamp">
+              PASSIONNÉ<br>PAR LE WEB
             </div>
           </div>
 
-          <!-- Right Column (Skills & Stack) -->
-          <div class="skills-pane">
-            <h3 class="skills-pane-title" data-i18n="skills.title">// Skills &amp; Stack</h3>
-
-            <!-- Frontend Card -->
-            <div class="skills-category-card">
-              <div class="category-header">
-                <span class="category-tag" data-i18n="skills.frontendTag">@frontend</span>
-                <span class="category-details" data-i18n="skills.frontendDetails">HTML · CSS · JS · React · Next.js</span>
+          <div class="profile-content-grid">
+            
+            <!-- Colonne gauche : Photo et signalement administratif -->
+            <div class="profile-left-col">
+              <div class="polaroid-frame">
+                <div class="paperclip" aria-hidden="true"></div>
+                <img src="avatar-skills.png" alt="Ibrahim Boré au travail" class="polaroid-img" width="280" height="240">
+                <p class="polaroid-caption" data-i18n="about.polaroidCaption">Toujours curieux :)</p>
               </div>
-              <div class="skills-grid">
-                <div class="skill-badge">
-                  <div class="badge-icon-box html-color">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M1.5 0h21l-1.9 21.2-8.6 2.8-8.6-2.8L1.5 0zm16.5 6.4H6l.4 4.5h10.8l-.5 5.8-4.2 1.3-4.2-1.3-.3-2.9H5.8l.5 5.1 5.7 1.8 5.7-1.8 1.1-12.6z"/></svg>
-                  </div>
-                  <div class="badge-info">
-                    <span class="badge-name">HTML5</span>
-                    <span class="badge-level" data-i18n="skills.levelComfortable">Comfortable</span>
-                  </div>
-                </div>
 
-                <div class="skill-badge">
-                  <div class="badge-icon-box css-color">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M1.5 0h21l-1.9 21.2-8.6 2.8-8.6-2.8L1.5 0zm16.4 6.4H6.1l.3 3.6h10.9l-.4 4.5-4.4 1.3-4.4-1.3-.3-2.6H5.4l.5 4.8 6.6 2 6.6-2 1.3-12.3z"/></svg>
-                  </div>
-                  <div class="badge-info">
-                    <span class="badge-name">CSS3</span>
-                    <span class="badge-level" data-i18n="skills.levelComfortable">Comfortable</span>
-                  </div>
+              <div class="meta-record-box">
+                <div class="meta-record-title" data-i18n="about.recordTitle">SIGNALEMENT TECHNIQUE</div>
+                
+                <div class="meta-row">
+                  <span class="meta-label" data-i18n="about.labelRole">RÔLE :</span>
+                  <span class="meta-value" data-i18n="about.valRole">Développeur Full-Stack Junior</span>
                 </div>
-
-                <div class="skill-badge">
-                  <div class="badge-icon-box js-color">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.621-1.554-1.288 0-.438.353-.742.922-.742.597 0 1.25.26 1.725.689l1.163-1.464c-.72-.733-1.782-1.066-2.91-1.066-1.859 0-3.092 1.095-3.092 2.76 0 1.583 1.026 2.385 2.665 3.033.771.309 1.487.65 1.487 1.353 0 .54-.486.852-1.17.852-.84 0-1.554-.42-2.124-1.059l-1.24 1.458c.883 1.082 2.052 1.553 3.396 1.553 2.046 0 3.256-1.059 3.256-2.788l-.001-.019zm-9.336.195c-.287.48-.72.84-1.268.84-.714 0-1.125-.48-1.125-1.512V11.85H7.95v6.084c0 2.052 1.134 3.012 2.82 3.012 1.233 0 2.19-.645 2.673-1.599l-.745-.876z"/></svg>
-                  </div>
-                  <div class="badge-info">
-                    <span class="badge-name">JavaScript ES6+</span>
-                    <span class="badge-level" data-i18n="skills.levelComfortable">Comfortable</span>
-                  </div>
+                <div class="meta-row">
+                  <span class="meta-label" data-i18n="about.labelLocation">LOCALISATION :</span>
+                  <span class="meta-value" data-i18n="about.valLocation">Bamako, Mali · Remote</span>
                 </div>
-
-                <div class="skill-badge">
-                  <div class="badge-icon-box react-color">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="12" cy="12" r="2"/><g stroke="currentColor" stroke-width="1.2" fill="none"><ellipse cx="12" cy="12" rx="11" ry="4.2"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(120 12 12)"/></g></svg>
-                  </div>
-                  <div class="badge-info">
-                    <span class="badge-name">React</span>
-                    <span class="badge-level" data-i18n="skills.levelInProgress">In progress</span>
-                  </div>
+                <div class="meta-row">
+                  <span class="meta-label" data-i18n="about.labelStatus">DISPONIBILITÉ :</span>
+                  <span class="meta-value" data-i18n="about.valStatus">Ouvert aux opportunités</span>
                 </div>
-
-                <div class="skill-badge">
-                  <div class="badge-icon-box next-color">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="#FFFFFF"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.667 17.583L9.363 6.945h2.182l6.236 8.358a10.05 10.05 0 0 1-2.114 2.28zm-.782-5.719l-1.92-2.571V6.945h1.92v4.919zM7.273 17.055V6.945h1.92v10.11H7.273z"/></svg>
-                  </div>
-                  <div class="badge-info">
-                    <span class="badge-name">Next.js</span>
-                    <span class="badge-level" data-i18n="skills.levelInProgress">In progress</span>
-                  </div>
-                </div>
-
-                <div class="skill-badge">
-                  <div class="badge-icon-box ui-color">
-                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                  </div>
-                  <div class="badge-info">
-                    <span class="badge-name">Responsive UI</span>
-                    <span class="badge-level" data-i18n="skills.levelMobileFirst">Mobile first</span>
-                  </div>
+                <div class="meta-row">
+                  <span class="meta-label" data-i18n="about.labelTraining">FORMATION :</span>
+                  <span class="meta-value" data-i18n="about.valTraining">Autodidacte &amp; Réalisations concrètes</span>
                 </div>
               </div>
             </div>
 
-            <!-- Backend Card -->
-            <div class="skills-category-card">
-              <div class="category-header">
-                <span class="category-tag" data-i18n="skills.backendTag">@backend</span>
-                <span class="category-details" data-i18n="skills.backendDetails">Node.js · Express · REST APIs · PHP</span>
-              </div>
-              <div class="skills-grid">
-                <div class="skill-badge">
-                  <div class="badge-icon-box node-color">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 1l10 5.8v11.4L12 24 2 18.2V6.8L12 1zm0 2.2L4 7.6v8.8l8 4.6 8-4.6V7.6l-8-4.4z"/></svg>
+            <!-- Colonne droite : Chronologie, motivations et focus actuel -->
+            <div class="profile-right-col">
+              
+              <!-- Mon parcours -->
+              <div class="profile-section-block">
+                <h2 class="profile-section-title" data-i18n="about.secJourney">MON PARCOURS</h2>
+                <div class="timeline-list">
+                  <div class="timeline-item">
+                    <span class="timeline-date">2023 – 2024</span>
+                    <h3 class="timeline-heading" data-i18n="about.step1Title">Formation &amp; bases du web</h3>
+                    <p class="timeline-desc" data-i18n="about.step1Desc">
+                      Apprentissage rigoureux du développement web : HTML5, CSS3, JavaScript ES6+ et premiers projets personnels sans framework.
+                    </p>
                   </div>
-                  <div class="badge-info">
-                    <span class="badge-name">Node.js / Express</span>
-                    <span class="badge-level" data-i18n="skills.levelInProgress">In progress</span>
+                  <div class="timeline-item">
+                    <span class="timeline-date">2024 – 2025</span>
+                    <h3 class="timeline-heading" data-i18n="about.step2Title">Premiers projets complets &amp; fullstack</h3>
+                    <p class="timeline-desc" data-i18n="about.step2Desc">
+                      Développement d'applications complètes : front-end réactif (React, Next.js), logique back-end (Node.js, PHP, API REST) et bases de données.
+                    </p>
                   </div>
-                </div>
-
-                <div class="skill-badge">
-                  <div class="badge-icon-box php-color">
-                    <span class="custom-badge-symbol">PHP</span>
-                  </div>
-                  <div class="badge-info">
-                    <span class="badge-name">PHP</span>
-                    <span class="badge-level" data-i18n="skills.levelComfortable">Comfortable</span>
-                  </div>
-                </div>
-
-                <div class="skill-badge">
-                  <div class="badge-icon-box rest-color">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#38BDF8" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-                  </div>
-                  <div class="badge-info">
-                    <span class="badge-name">REST APIs</span>
-                    <span class="badge-level" data-i18n="skills.levelRestApis">REST & Services</span>
+                  <div class="timeline-item current">
+                    <span class="timeline-date">2025 →</span>
+                    <h3 class="timeline-heading" data-i18n="about.step3Title">Prochaine étape : intégrer une équipe</h3>
+                    <p class="timeline-desc" data-i18n="about.step3Desc">
+                      Mettre mes compétences au service d'un produit utile, collaborer avec des développeurs expérimentés et continuer à progresser au quotidien.
+                    </p>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Data Card -->
-            <div class="skills-category-card">
-              <div class="category-header">
-                <span class="category-tag" data-i18n="skills.dataTag">@data</span>
-                <span class="category-details" data-i18n="skills.dataDetails">SQL · PostgreSQL · Supabase</span>
-              </div>
-              <div class="skills-grid">
-                <div class="skill-badge">
-                  <div class="badge-icon-box sql-color">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FEA55F" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <!-- Ce qui me motive -->
+              <div class="profile-section-block">
+                <h2 class="profile-section-title" data-i18n="about.secMotivation">CE QUI ME MOTIVE</h2>
+                <div class="motivations-grid">
+                  <div class="motivation-card">
+                    <div class="motivation-card-icon">💡</div>
+                    <h3 class="motivation-card-title" data-i18n="about.mot1Title">Créer des solutions utiles</h3>
+                    <p class="motivation-card-desc" data-i18n="about.mot1Desc">Transformer des besoins réels en outils simples et efficaces qui simplifient le quotidien.</p>
                   </div>
-                  <div class="badge-info">
-                    <span class="badge-name">SQL / MySQL</span>
-                    <span class="badge-level" data-i18n="skills.levelRelational">Relational DB</span>
+                  <div class="motivation-card">
+                    <div class="motivation-card-icon">📈</div>
+                    <h3 class="motivation-card-title" data-i18n="about.mot2Title">Apprendre &amp; évoluer</h3>
+                    <p class="motivation-card-desc" data-i18n="about.mot2Desc">Comprendre en profondeur les technologies, debugger méthodiquement et améliorer chaque itération.</p>
                   </div>
-                </div>
-
-                <div class="skill-badge">
-                  <div class="badge-icon-box pg-color">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="#336791"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>
-                  </div>
-                  <div class="badge-info">
-                    <span class="badge-name">PostgreSQL / Supabase</span>
-                    <span class="badge-level" data-i18n="skills.levelInProgress">In progress</span>
+                  <div class="motivation-card">
+                    <div class="motivation-card-icon">🤝</div>
+                    <h3 class="motivation-card-title" data-i18n="about.mot3Title">Travailler en équipe</h3>
+                    <p class="motivation-card-desc" data-i18n="about.mot3Desc">Échanger, partager les connaissances et concevoir du code propre et maintenable à plusieurs.</p>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Mobile Card -->
-            <div class="skills-category-card">
-              <div class="category-header">
-                <span class="category-tag" data-i18n="skills.mobileTag">@mobile</span>
-                <span class="category-details" data-i18n="skills.mobileDetails">React Native · Mobile UX</span>
-              </div>
-              <div class="skills-grid">
-                <div class="skill-badge">
-                  <div class="badge-icon-box react-color">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="12" cy="12" r="2"/><g stroke="currentColor" stroke-width="1.2" fill="none"><ellipse cx="12" cy="12" rx="11" ry="4.2"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(120 12 12)"/></g></svg>
+              <!-- En ce moment -->
+              <div class="profile-section-block">
+                <h2 class="profile-section-title" data-i18n="about.secFocus">EN CE MOMENT</h2>
+                <div class="checklist-grid">
+                  <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <span data-i18n="about.chk1">Je développe et perfectionne de nouveaux projets personnels pour consolider mon portfolio.</span>
                   </div>
-                  <div class="badge-info">
-                    <span class="badge-name">React Native</span>
-                    <span class="badge-level" data-i18n="skills.levelUsedKalanso">Used on Kalanso</span>
+                  <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <span data-i18n="about.chk2">J'approfondis mes compétences back-end (Node.js, Express, architecture REST et bases de données).</span>
                   </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tools & Workflow Card -->
-            <div class="skills-category-card">
-              <div class="category-header">
-                <span class="category-tag" data-i18n="skills.toolsTag">@tools_workflow</span>
-                <span class="category-details" data-i18n="skills.toolsDetails">Git · GitHub · Linux · Postman</span>
-              </div>
-              <div class="skills-grid">
-                <div class="skill-badge">
-                  <div class="badge-icon-box git-color">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M23.3 10.9L13.1.7a1.8 1.8 0 0 0-2.5 0L8.2 3.1l3.2 3.2a2.1 2.1 0 0 1 2.7 2.7l3 3a2.1 2.1 0 1 1-1.3 1.3l-3-3a2.1 2.1 0 0 1-2.4-.4L7.1 13v6.7a2.1 2.1 0 1 1-1.8 0V11.2a2.1 2.1 0 0 1 1.1-1.8L3.2 6.2.7 8.7a1.8 1.8 0 0 0 0 2.5l10.2 10.2c.7.7 1.8.7 2.5 0l9.9-9.9c.7-.7.7-1.9 0-2.6z"/></svg>
+                  <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <span data-i18n="about.chk3">Je renforce ma maîtrise de TypeScript, des tests unitaires et de l'architecture logicielle.</span>
                   </div>
-                  <div class="badge-info">
-                    <span class="badge-name">Git & GitHub</span>
-                    <span class="badge-level" data-i18n="skills.levelVersionControl">Version control</span>
-                  </div>
-                </div>
-
-                <div class="skill-badge">
-                  <div class="badge-icon-box postman-color">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="12" cy="12" r="10" fill="#FF6C37"/><path d="M7 12l3 3 7-7" stroke="#FFF" stroke-width="2" fill="none"/></svg>
-                  </div>
-                  <div class="badge-info">
-                    <span class="badge-name">Postman & Linux</span>
-                    <span class="badge-level" data-i18n="skills.levelComfortable">Comfortable</span>
+                  <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <span data-i18n="about.chk4">Je recherche activement une opportunité de stage, d'alternance ou un premier poste de développeur.</span>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Deepening Card -->
-            <div class="skills-category-card">
-              <div class="category-header">
-                <span class="category-tag" data-i18n="skills.deepeningTag">@currently_deepening</span>
-                <span class="category-details" data-i18n="skills.deepeningDetails">TypeScript · Architecture · Testing</span>
-              </div>
-              <div class="skills-grid">
-                <div class="skill-badge">
-                  <div class="badge-icon-box ts-color">
-                    <span class="custom-badge-symbol">TS</span>
-                  </div>
-                  <div class="badge-info">
-                    <span class="badge-name">TypeScript & Tests</span>
-                    <span class="badge-level" data-i18n="skills.levelDeepening">Deepening actively</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-
-      <!-- ============================================ -->
-      <!-- SECTION 3 : _PROJECTS                        -->
-      <!-- ============================================ -->
-      <section class="tab-view" id="view-projects">
-        <div class="split-layout projects-layout">
-          
-          <!-- Projects Sidebar Filter -->
-          <aside class="sidebar projects-sidebar" id="projectsSidebar">
-            <div class="sidebar-content">
-              <div class="tree-section open">
-                <div class="tree-header">
-                  <span class="tree-arrow">▼</span>
-                  <span class="tree-title" data-i18n="projects.sidebarTitle">projects</span>
-                </div>
-                <div class="projects-nav-list">
-                  <button class="project-nav-item active" onclick="scrollToProject('project-sushimebko')">
-                    <span class="project-bullet" style="background: #FF6B6B;"></span>
-                    <span class="project-nav-name">Sushimebko</span>
-                  </button>
-                  <button class="project-nav-item" onclick="scrollToProject('project-bioarchi')">
-                    <span class="project-bullet" style="background: #10B981;"></span>
-                    <span class="project-nav-name">BioArchi Mali</span>
-                  </button>
-                  <button class="project-nav-item" onclick="scrollToProject('project-couverture-vasseur')">
-                    <span class="project-bullet" style="background: #38BDF8;"></span>
-                    <span class="project-nav-name">Couverture Vasseur</span>
-                  </button>
-                  <button class="project-nav-item" onclick="scrollToProject('project-kalanso')">
-                    <span class="project-bullet" style="background: #FEA55F;"></span>
-                    <span class="project-nav-name">Kalanso</span>
-                  </button>
-                  <button class="project-nav-item" onclick="scrollToProject('project-prepabac')">
-                    <span class="project-bullet" style="background: #43D9AD;"></span>
-                    <span class="project-nav-name">PrepaBac-Quizz</span>
-                  </button>
-                  <button class="project-nav-item" onclick="scrollToProject('project-lire')">
-                    <span class="project-bullet" style="background: #4D5BCE;"></span>
-                    <span class="project-nav-name">Lire pour exister</span>
-                  </button>
-                  <button class="project-nav-item" onclick="scrollToProject('project-portfolio')">
-                    <span class="project-bullet" style="background: #E99287;"></span>
-                    <span class="project-nav-name">Portfolio</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="sidebar-contact-shortcut">
-                <p class="shortcut-text" data-i18n="projects.sidebarContactPrompt">// Interested in working together?</p>
-                <button class="btn-ide btn-secondary full-width" onclick="switchTab('contact')">
-                  <span data-i18n="projects.sidebarContactBtn">Let's talk</span>
+              <div class="profile-actions-row">
+                <button type="button" class="btn-stamp-primary" onclick="switchTab('projects')">
+                  <span data-i18n="about.btnViewProjects">Consulter le tableau d'enquête des projets</span>
+                  <span>→</span>
                 </button>
               </div>
-            </div>
-          </aside>
 
-          <!-- Main Projects Feed -->
-          <div class="projects-main-pane">
-            <div class="editor-tabs">
-              <div class="editor-tab active">
-                <span class="file-name" data-i18n="projects.tabFileName">projects-info</span>
-                <span class="tab-close">✕</span>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ------------------------------------------------------------------
+           3. PROJETS — LE GRAND TABLEAU D'ENQUÊTE EN LIÈGE
+           ------------------------------------------------------------------ -->
+      <section class="tab-view" id="view-projects" aria-labelledby="projects-heading">
+        <div class="corkboard-frame" id="corkboardFrame">
+          
+          <!-- Calque SVG des fils rouges d'enquête connectés aux punaises -->
+          <svg class="yarn-svg-layer" id="yarnSvgLayer" aria-hidden="true"></svg>
+
+          <!-- Index central punaisé au sommet du tableau -->
+          <div class="cork-center-index" id="corkCenterIndex">
+            <div class="pushpin" id="pin-index" aria-hidden="true"></div>
+            <h1 class="index-title" id="projects-heading" data-i18n="projects.indexTitle">INDEX DES PROJETS</h1>
+            <p class="index-subtitle" data-i18n="projects.indexSub">Des idées qui prennent vie en production.</p>
+            
+            <div class="index-flow-diagram" aria-label="Cycle technique de développement">
+              <div class="flow-step-box">
+                <span class="flow-step-icon">💻</span>
+                <span class="flow-step-label">Interface</span>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-step-box">
+                <span class="flow-step-icon">⚙️</span>
+                <span class="flow-step-label">API</span>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-step-box">
+                <span class="flow-step-icon">🗄️</span>
+                <span class="flow-step-label">Base de données</span>
               </div>
             </div>
 
-            <div class="projects-list-scroll">
+            <p class="index-prompt-hint" data-i18n="projects.indexHint">
+              Choisissez un dossier ci-dessous pour ouvrir les détails de l'enquête.
+            </p>
+          </div>
 
-              <!-- PROJET 1 : SUSHIMEBKO -->
-              <article class="project-entry" id="project-sushimebko">
-                <h3 class="project-index-tag"><span data-i18n="projects.labelProject">Project</span> 1 <span class="syntax-comment">// _Sushimebko</span></h3>
-                
-                <div class="project-ide-card">
-                  <div class="project-card-info">
-                    <div class="project-brand-row">
-                      <div class="project-badge-icon icon-sushimebko">
-                        <span>S</span>
-                      </div>
-                      <div class="project-title-meta">
-                        <h4 class="project-heading" data-i18n="projects.sushimebkoTitle">SUSHIMEBKO</h4>
-                        <span class="project-subheading" data-i18n="projects.sushimebkoSub">RESTAURANT SHOWCASE WEBSITE</span>
-                      </div>
-                    </div>
+          <!-- Notes décoratives punaisées -->
+          <div class="cork-sticky-note sticky-top-right">
+            <span data-i18n="projects.stickySelected">✓ 7 dossiers archivés<br>✓ Code réel &amp; démos</span>
+          </div>
 
-                    <p class="project-desc" data-i18n="projects.sushimebkoDesc">
-                      A restaurant needed a web presence that matched the quality of its experience. I built a fully responsive showcase website focused on brand presentation, menu clarity and visual storytelling. The goal was to turn a real establishment into a clear, engaging digital experience.
-                    </p>
+          <div class="cork-sticky-note sticky-bottom-left">
+            <span data-i18n="projects.stickyQuote">« Le code relie les idées à la réalité. »</span>
+          </div>
 
-                    <p class="project-focus-tag"><strong data-i18n="projects.labelWhatILearned">// What I learned:</strong> <span data-i18n="projects.sushimebkoLearned">Structuring a frontend project from layout to detail · working with design intent · responsive CSS without a framework</span></p>
+          <!-- Grille des dossiers de projets punaisés -->
+          <div class="investigation-grid" id="investigationGrid">
+            
+            <!-- DOSSIER 1 : SUSHIMEBKO -->
+            <article class="project-case-file" id="case-sushimebko" onclick="openProjectDetail('sushimebko')" role="button" tabindex="0">
+              <div class="pushpin case-pin" id="pin-sushimebko" aria-hidden="true"></div>
+              <div class="case-file-header">
+                <span class="case-id-tag">DOSSIER N° 01</span>
+                <h2 class="case-title">SUSHIMEBKO</h2>
+                <span class="case-subtitle" data-i18n="projects.p1sub">Site vitrine de restaurant</span>
+              </div>
 
-                    <div class="project-tech-pills">
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#61DAFB" stroke-width="1.3"><ellipse cx="12" cy="12" rx="10" ry="3.8"/><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="#61DAFB"/></svg>
-                        React js
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#F7DF1E"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.621-1.554-1.288 0-.438.353-.742.922-.742.597 0 1.25.26 1.725.689l1.163-1.464c-.72-.733-1.782-1.066-2.91-1.066-1.859 0-3.092 1.095-3.092 2.76 0 1.583 1.026 2.385 2.665 3.033.771.309 1.487.65 1.487 1.353 0 .54-.486.852-1.17.852-.84 0-1.554-.42-2.124-1.059l-1.24 1.458c.883 1.082 2.052 1.553 3.396 1.553 2.046 0 3.256-1.059 3.256-2.788l-.001-.019zm-9.336.195c-.287.48-.72.84-1.268.84-.714 0-1.125-.48-1.125-1.512V11.85H7.95v6.084c0 2.052 1.134 3.012 2.82 3.012 1.233 0 2.19-.645 2.673-1.599l-.745-.876z"/></svg>
-                        Javascript
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#E34F26"><path d="M1.5 0h21l-1.9 21.2-8.6 2.8-8.6-2.8L1.5 0zm16.5 6.4H6l.4 4.5h10.8l-.5 5.8-4.2 1.3-4.2-1.3-.3-2.9H5.8l.5 5.1 5.7 1.8 5.7-1.8 1.1-12.6z"/></svg>
-                        Html
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#1572B6"><path d="M1.5 0h21l-1.9 21.2-8.6 2.8-8.6-2.8L1.5 0zm16.4 6.4H6.1l.3 3.6h10.9l-.4 4.5-4.4 1.3-4.4-1.3-.3-2.6H5.4l.5 4.8 6.6 2 6.6-2 1.3-12.3z"/></svg>
-                        Css
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-                        UI/UX
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="14" height="11" rx="2"/><rect x="14" y="8" width="8" height="13" rx="2"/></svg>
-                        Responsive Design
-                      </span>
-                    </div>
+              <div class="case-preview-frame">
+                <img src="Sushitimebko.png" alt="Aperçu Sushimebko" loading="lazy">
+              </div>
 
-                    <div class="project-card-actions">
-                      <a href="https://sushitimebko.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-ide btn-primary">
-                        <span data-i18n="projects.btnViewProject">view-project</span>
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                      </a>
-                    </div>
-                  </div>
+              <p class="case-desc" data-i18n="projects.p1desc">
+                Site vitrine responsive mettant l'accent sur la marque, la présentation claire des menus et le storytelling visuel.
+              </p>
 
-                  <div class="project-card-preview">
-                    <div class="device-mockup-frame laptop">
-                      <img src="Sushitimebko.png" alt="Aperçu Sushimebko" class="project-screenshot" loading="lazy">
-                    </div>
-                  </div>
-                </div>
-              </article>
+              <div class="case-tech-tags">
+                <span class="case-tech-badge">React.js</span>
+                <span class="case-tech-badge">JavaScript</span>
+                <span class="case-tech-badge">CSS Responsive</span>
+              </div>
 
-              <!-- PROJET 2 : BIOARCHI MALI -->
-              <article class="project-entry" id="project-bioarchi">
-                <h3 class="project-index-tag"><span data-i18n="projects.labelProject">Project</span> 2 <span class="syntax-comment">// _BioArchi-Mali</span></h3>
-                
-                <div class="project-ide-card">
-                  <div class="project-card-info">
-                    <div class="project-brand-row">
-                      <div class="project-badge-icon icon-bioarchi">
-                        <span>B</span>
-                      </div>
-                      <div class="project-title-meta">
-                        <h4 class="project-heading" data-i18n="projects.bioarchiTitle">BIOARCHI MALI</h4>
-                        <span class="project-subheading" data-i18n="projects.bioarchiSub">ARCHITECTURE STUDIO WEBSITE</span>
-                      </div>
-                    </div>
+              <div class="case-action-row">
+                <button type="button" class="btn-open-case" aria-label="Ouvrir le dossier Sushimebko">
+                  <span data-i18n="projects.btnOpen">Ouvrir le dossier</span>
+                  <span>→</span>
+                </button>
+                <span class="case-status-indicator" data-i18n="projects.statusProduction">[En production]</span>
+              </div>
+            </article>
 
-                    <p class="project-desc" data-i18n="projects.bioarchiDesc">
-                      An architecture studio had no digital presence. I built a visual-first website that structures their portfolio of projects, communicates the studio's positioning and creates a coherent identity online. The challenge was making the design feel as considered as the architecture itself.
-                    </p>
+            <!-- DOSSIER 2 : BIOARCHI MALI -->
+            <article class="project-case-file" id="case-bioarchi" onclick="openProjectDetail('bioarchi')" role="button" tabindex="0">
+              <div class="pushpin case-pin" id="pin-bioarchi" aria-hidden="true"></div>
+              <div class="case-file-header">
+                <span class="case-id-tag">DOSSIER N° 02</span>
+                <h2 class="case-title">BIOARCHI MALI</h2>
+                <span class="case-subtitle" data-i18n="projects.p2sub">Studio d'architecture</span>
+              </div>
 
-                    <p class="project-focus-tag"><strong data-i18n="projects.labelWhatILearned">// What I learned:</strong> <span data-i18n="projects.bioarchiLearned">Visual hierarchy · building around architectural content · layout systems for portfolio showcase</span></p>
+              <div class="case-preview-frame">
+                <img src="bioarchi.png" alt="Aperçu BioArchi Mali" loading="lazy">
+              </div>
 
-                    <div class="project-tech-pills">
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#E34F26"><path d="M1.5 0h21l-1.9 21.2-8.6 2.8-8.6-2.8L1.5 0zm16.5 6.4H6l.4 4.5h10.8l-.5 5.8-4.2 1.3-4.2-1.3-.3-2.9H5.8l.5 5.1 5.7 1.8 5.7-1.8 1.1-12.6z"/></svg>
-                        Html
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#1572B6"><path d="M1.5 0h21l-1.9 21.2-8.6 2.8-8.6-2.8L1.5 0zm16.4 6.4H6.1l.3 3.6h10.9l-.4 4.5-4.4 1.3-4.4-1.3-.3-2.6H5.4l.5 4.8 6.6 2 6.6-2 1.3-12.3z"/></svg>
-                        Css
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#F7DF1E"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.621-1.554-1.288 0-.438.353-.742.922-.742.597 0 1.25.26 1.725.689l1.163-1.464c-.72-.733-1.782-1.066-2.91-1.066-1.859 0-3.092 1.095-3.092 2.76 0 1.583 1.026 2.385 2.665 3.033.771.309 1.487.65 1.487 1.353 0 .54-.486.852-1.17.852-.84 0-1.554-.42-2.124-1.059l-1.24 1.458c.883 1.082 2.052 1.553 3.396 1.553 2.046 0 3.256-1.059 3.256-2.788l-.001-.019zm-9.336.195c-.287.48-.72.84-1.268.84-.714 0-1.125-.48-1.125-1.512V11.85H7.95v6.084c0 2.052 1.134 3.012 2.82 3.012 1.233 0 2.19-.645 2.673-1.599l-.745-.876z"/></svg>
-                        JavaScript
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#F472B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                        Visual Storytelling
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                        Portfolio Design
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="14" height="11" rx="2"/><rect x="14" y="8" width="8" height="13" rx="2"/></svg>
-                        Responsive UI
-                      </span>
-                    </div>
+              <p class="case-desc" data-i18n="projects.p2desc">
+                Site vitrine sobre mettant en valeur le portfolio de réalisations d'un cabinet d'architecture malien.
+              </p>
 
-                    <div class="project-card-actions">
-                      <a href="https://bioarchi-mali.com" target="_blank" rel="noopener noreferrer" class="btn-ide btn-primary">
-                        <span data-i18n="projects.btnViewProject">view-project</span>
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                      </a>
-                    </div>
-                  </div>
+              <div class="case-tech-tags">
+                <span class="case-tech-badge">HTML5</span>
+                <span class="case-tech-badge">CSS3</span>
+                <span class="case-tech-badge">JavaScript</span>
+                <span class="case-tech-badge">Visual Storytelling</span>
+              </div>
 
-                  <div class="project-card-preview">
-                    <div class="device-mockup-frame laptop">
-                      <img src="bioarchi.png" alt="Aperçu BioArchi Mali" class="project-screenshot" loading="lazy">
-                    </div>
-                  </div>
-                </div>
-              </article>
+              <div class="case-action-row">
+                <button type="button" class="btn-open-case" aria-label="Ouvrir le dossier BioArchi Mali">
+                  <span data-i18n="projects.btnOpen">Ouvrir le dossier</span>
+                  <span>→</span>
+                </button>
+                <span class="case-status-indicator" data-i18n="projects.statusProduction">[En production]</span>
+              </div>
+            </article>
 
-              <!-- PROJET 3 : COUVERTURE VASSEUR -->
-              <article class="project-entry" id="project-couverture-vasseur">
-                <h3 class="project-index-tag"><span data-i18n="projects.labelProject">Project</span> 3 <span class="syntax-comment">// _Couverture-Vasseur</span></h3>
-                
-                <div class="project-ide-card">
-                  <div class="project-card-info">
-                    <div class="project-brand-row">
-                      <div class="project-badge-icon icon-couverture">
-                        <span>C</span>
-                      </div>
-                      <div class="project-title-meta">
-                        <h4 class="project-heading" data-i18n="projects.couvertureTitle">COUVERTURE VASSEUR</h4>
-                        <span class="project-subheading" data-i18n="projects.couvertureSub">LOCAL BUSINESS WEBSITE</span>
-                      </div>
-                    </div>
+            <!-- DOSSIER 3 : COUVERTURE VASSEUR -->
+            <article class="project-case-file" id="case-couverture-vasseur" onclick="openProjectDetail('couverture-vasseur')" role="button" tabindex="0">
+              <div class="pushpin case-pin" id="pin-couverture-vasseur" aria-hidden="true"></div>
+              <div class="case-file-header">
+                <span class="case-id-tag">DOSSIER N° 03</span>
+                <h2 class="case-title">COUVERTURE VASSEUR</h2>
+                <span class="case-subtitle" data-i18n="projects.p3sub">Artisan couvreur local</span>
+              </div>
 
-                    <p class="project-desc" data-i18n="projects.couvertureDesc">
-                      A roofing company needed a website that turned visitors into quote requests. I built a conversion-focused site with a clear customer journey: service discovery, trust-building content, a detailed FAQ, local service areas and a contact flow. I used Next.js for this project, which required me to learn its routing and rendering model while delivering a production-quality result.
-                    </p>
+              <div class="case-preview-frame">
+                <img src="couvreur-vasseur.png" alt="Aperçu Couverture Vasseur" loading="lazy">
+              </div>
 
-                    <p class="project-focus-tag"><strong data-i18n="projects.labelWhatILearned">// What I learned:</strong> <span data-i18n="projects.couvertureLearned">Next.js routing and structure · UX applied to a real business objective · working with Tailwind CSS</span></p>
+              <p class="case-desc" data-i18n="projects.p3desc">
+                Site orienté conversion et devis en ligne, conçu pour valoriser les prestations locales et le savoir-faire artisanal.
+              </p>
 
-                    <div class="project-tech-pills">
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#FFFFFF"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.667 17.583L9.363 6.945h2.182l6.236 8.358a10.05 10.05 0 0 1-2.114 2.28zm-.782-5.719l-1.92-2.571V6.945h1.92v4.919zM7.273 17.055V6.945h1.92v10.11H7.273z"/></svg>
-                        Next js
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#38BDF8"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/></svg>
-                        Tailwind css
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#F7DF1E"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.621-1.554-1.288 0-.438.353-.742.922-.742.597 0 1.25.26 1.725.689l1.163-1.464c-.72-.733-1.782-1.066-2.91-1.066-1.859 0-3.092 1.095-3.092 2.76 0 1.583 1.026 2.385 2.665 3.033.771.309 1.487.65 1.487 1.353 0 .54-.486.852-1.17.852-.84 0-1.554-.42-2.124-1.059l-1.24 1.458c.883 1.082 2.052 1.553 3.396 1.553 2.046 0 3.256-1.059 3.256-2.788l-.001-.019zm-9.336.195c-.287.48-.72.84-1.268.84-.714 0-1.125-.48-1.125-1.512V11.85H7.95v6.084c0 2.052 1.134 3.012 2.82 3.012 1.233 0 2.19-.645 2.673-1.599l-.745-.876z"/></svg>
-                        JavaScript
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#E34F26"><path d="M1.5 0h21l-1.9 21.2-8.6 2.8-8.6-2.8L1.5 0zm16.5 6.4H6l.4 4.5h10.8l-.5 5.8-4.2 1.3-4.2-1.3-.3-2.9H5.8l.5 5.1 5.7 1.8 5.7-1.8 1.1-12.6z"/></svg>
-                        Html
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#1572B6"><path d="M1.5 0h21l-1.9 21.2-8.6 2.8-8.6-2.8L1.5 0zm16.4 6.4H6.1l.3 3.6h10.9l-.4 4.5-4.4 1.3-4.4-1.3-.3-2.6H5.4l.5 4.8 6.6 2 6.6-2 1.3-12.3z"/></svg>
-                        Css
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                        UX Strategy
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-                        Conversion
-                      </span>
-                    </div>
+              <div class="case-tech-tags">
+                <span class="case-tech-badge">Next.js</span>
+                <span class="case-tech-badge">Tailwind CSS</span>
+                <span class="case-tech-badge">UX Conversion</span>
+              </div>
 
-                    <div class="project-card-actions">
-                      <a href="https://couvreur-vasseur-xi.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-ide btn-primary">
-                        <span data-i18n="projects.btnViewProject">view-project</span>
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                      </a>
-                    </div>
-                  </div>
+              <div class="case-action-row">
+                <button type="button" class="btn-open-case" aria-label="Ouvrir le dossier Couverture Vasseur">
+                  <span data-i18n="projects.btnOpen">Ouvrir le dossier</span>
+                  <span>→</span>
+                </button>
+                <span class="case-status-indicator" data-i18n="projects.statusProduction">[En production]</span>
+              </div>
+            </article>
 
-                  <div class="project-card-preview">
-                    <div class="device-mockup-frame laptop">
-                      <img src="couvreur-vasseur.png" alt="Aperçu Couverture Vasseur" class="project-screenshot" loading="lazy">
-                    </div>
-                  </div>
-                </div>
-              </article>
+            <!-- DOSSIER 4 : KALANSO -->
+            <article class="project-case-file" id="case-kalanso" onclick="openProjectDetail('kalanso')" role="button" tabindex="0">
+              <div class="pushpin case-pin" id="pin-kalanso" aria-hidden="true"></div>
+              <div class="case-file-header">
+                <span class="case-id-tag">DOSSIER N° 04</span>
+                <h2 class="case-title">KALANSO</h2>
+                <span class="case-subtitle" data-i18n="projects.p4sub">Application mobile Baccalauréat</span>
+              </div>
 
-              <!-- PROJET 4 : KALANSO -->
-              <article class="project-entry" id="project-kalanso">
-                <h3 class="project-index-tag"><span data-i18n="projects.labelProject">Project</span> 4 <span class="syntax-comment">// _Kalanso</span></h3>
-                
-                <div class="project-ide-card">
-                  <div class="project-card-info">
-                    <div class="project-brand-row">
-                      <div class="project-badge-icon icon-kalanso">
-                        <span>K</span>
-                      </div>
-                      <div class="project-title-meta">
-                        <h4 class="project-heading" data-i18n="projects.kalansoTitle">KALANSO</h4>
-                        <span class="project-subheading" data-i18n="projects.kalansoSub">MOBILE EDUCATION APP</span>
-                      </div>
-                    </div>
+              <div class="case-preview-frame">
+                <img src="Projet4.jpg" alt="Aperçu Kalanso" loading="lazy">
+              </div>
 
-                    <p class="project-desc" data-i18n="projects.kalansoDesc">
-                      A mobile application built with React Native to help students prepare for the Baccalauréat exam. I contributed to the UI design, worked on the user experience flows and integrated backend features using PHP, including in-app purchase integration.
-                    </p>
+              <p class="case-desc" data-i18n="projects.p4desc">
+                Application mobile de révision pour lycéens avec flux d'exercices, ergonomie intuitive et logique backend en PHP.
+              </p>
 
-                    <p class="project-focus-tag"><strong data-i18n="projects.labelWhatILearned">// What I learned:</strong> <span data-i18n="projects.kalansoLearned">React Native components and navigation · mobile UX patterns · integrating payment features · working on a product that went live on the Play Store</span></p>
+              <div class="case-tech-tags">
+                <span class="case-tech-badge">React Native</span>
+                <span class="case-tech-badge">PHP</span>
+                <span class="case-tech-badge">Mobile UX</span>
+              </div>
 
-                    <div class="project-tech-pills">
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#61DAFB" stroke-width="1.3"><ellipse cx="12" cy="12" rx="10" ry="3.8"/><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="#61DAFB"/></svg>
-                        React Native
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#777BB4"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-5.7 12.8l.9-4.8h1.8c.8 0 1.4.2 1.7.5.3.3.4.8.3 1.4-.1.7-.5 1.3-1 1.7-.5.4-1.2.6-2 .6h-.8l-.5 2.6H6.3zm1.8-4l-.4 2.2h.7c.4 0 .7-.1.9-.3.2-.2.3-.5.4-.9 0-.4 0-.6-.2-.8-.2-.2-.5-.2-.9-.2h-.5zm5.5 4l.9-4.8h1.2l-.3 1.8h.1c.3-.6.6-1.1 1.1-1.5.5-.4 1.1-.5 1.7-.5.7 0 1.2.2 1.5.6.3.4.4.9.3 1.6l-.5 2.8h-1.2l.5-2.6c.1-.4 0-.7-.1-.9-.1-.2-.4-.3-.7-.3-.4 0-.8.2-1.1.5-.3.3-.5.8-.6 1.4l-.4 1.9h-1.2zm6.7 0l.9-4.8h1.8c.8 0 1.4.2 1.7.5.3.3.4.8.3 1.4-.1.7-.5 1.3-1 1.7-.5.4-1.2.6-2 .6h-.8l-.5 2.6h-1.4zm1.8-4l-.4 2.2h.7c.4 0 .7-.1.9-.3.2-.2.3-.5.4-.9 0-.4 0-.6-.2-.8-.2-.2-.5-.2-.9-.2h-.5z"/></svg>
-                        PHP
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-                        Mobile UX
-                      </span>
-                    </div>
+              <div class="case-action-row">
+                <button type="button" class="btn-open-case" aria-label="Ouvrir le dossier Kalanso">
+                  <span data-i18n="projects.btnOpen">Ouvrir le dossier</span>
+                  <span>→</span>
+                </button>
+                <span class="case-status-indicator" data-i18n="projects.statusPlayStore">[Play Store]</span>
+              </div>
+            </article>
 
-                    <div class="project-card-actions">
-                      <a href="https://play.google.com/store/apps/details?id=com.paken.Ok&pli=1" target="_blank" rel="noopener noreferrer" class="btn-ide btn-primary">
-                        <span data-i18n="projects.btnViewProject">view-project</span>
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                      </a>
-                    </div>
-                  </div>
+            <!-- DOSSIER 5 : PREPABAC-QUIZZ -->
+            <article class="project-case-file" id="case-prepabac" onclick="openProjectDetail('prepabac')" role="button" tabindex="0">
+              <div class="pushpin case-pin" id="pin-prepabac" aria-hidden="true"></div>
+              <div class="case-file-header">
+                <span class="case-id-tag">DOSSIER N° 05</span>
+                <h2 class="case-title">PREPABAC-QUIZZ</h2>
+                <span class="case-subtitle" data-i18n="projects.p5sub">Plateforme de quiz interactive</span>
+              </div>
 
-                  <div class="project-card-preview">
-                    <div class="device-mockup-frame">
-                      <img src="Projet4.jpg" alt="Aperçu Kalanso" class="project-screenshot" loading="lazy">
-                    </div>
-                  </div>
-                </div>
-              </article>
+              <div class="case-preview-frame">
+                <img src="Projet3.png" alt="Aperçu PrepaBac Quizz" loading="lazy">
+              </div>
 
-              <!-- PROJET 5 : PREPABAC-QUIZZ -->
-              <article class="project-entry" id="project-prepabac">
-                <h3 class="project-index-tag"><span data-i18n="projects.labelProject">Project</span> 5 <span class="syntax-comment">// _PrepaBac-Quizz</span></h3>
-                
-                <div class="project-ide-card">
-                  <div class="project-card-info">
-                    <div class="project-brand-row">
-                      <div class="project-badge-icon icon-prepabac">
-                        <span>Q</span>
-                      </div>
-                      <div class="project-title-meta">
-                        <h4 class="project-heading" data-i18n="projects.prepabacTitle">PREPABAC-QUIZZ</h4>
-                        <span class="project-subheading" data-i18n="projects.prepabacSub">INTERACTIVE QUIZ PLATFORM</span>
-                      </div>
-                    </div>
+              <p class="case-desc" data-i18n="projects.p5desc">
+                Plateforme d'entraînement aux examens avec calcul des scores en direct, statistiques et explications pédagogiques détaillées.
+              </p>
 
-                    <p class="project-desc" data-i18n="projects.prepabacDesc">
-                      Students preparing for the Bac had no simple way to test themselves online. I built an interactive quiz platform that generates question sets by subject, calculates scores in real time, shows a pass percentage and displays step-by-step explanations. All logic was written in vanilla JavaScript without any framework.
-                    </p>
+              <div class="case-tech-tags">
+                <span class="case-tech-badge">HTML5</span>
+                <span class="case-tech-badge">CSS3</span>
+                <span class="case-tech-badge">JavaScript ES6</span>
+              </div>
 
-                    <p class="project-focus-tag"><strong data-i18n="projects.labelWhatILearned">// What I learned:</strong> <span data-i18n="projects.prepabacLearned">Managing complex state in vanilla JS · building real interactive logic · writing reusable components without a framework</span></p>
+              <div class="case-action-row">
+                <button type="button" class="btn-open-case" aria-label="Ouvrir le dossier PrepaBac Quizz">
+                  <span data-i18n="projects.btnOpen">Ouvrir le dossier</span>
+                  <span>→</span>
+                </button>
+                <span class="case-status-indicator" data-i18n="projects.statusOpenSource">[Open Source]</span>
+              </div>
+            </article>
 
-                    <div class="project-tech-pills">
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#E34F26"><path d="M1.5 0h21l-1.9 21.2-8.6 2.8-8.6-2.8L1.5 0zm16.5 6.4H6l.4 4.5h10.8l-.5 5.8-4.2 1.3-4.2-1.3-.3-2.9H5.8l.5 5.1 5.7 1.8 5.7-1.8 1.1-12.6z"/></svg>
-                        HTML5
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#1572B6"><path d="M1.5 0h21l-1.9 21.2-8.6 2.8-8.6-2.8L1.5 0zm16.4 6.4H6.1l.3 3.6h10.9l-.4 4.5-4.4 1.3-4.4-1.3-.3-2.6H5.4l.5 4.8 6.6 2 6.6-2 1.3-12.3z"/></svg>
-                        CSS3
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#F7DF1E"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.621-1.554-1.288 0-.438.353-.742.922-.742.597 0 1.25.26 1.725.689l1.163-1.464c-.72-.733-1.782-1.066-2.91-1.066-1.859 0-3.092 1.095-3.092 2.76 0 1.583 1.026 2.385 2.665 3.033.771.309 1.487.65 1.487 1.353 0 .54-.486.852-1.17.852-.84 0-1.554-.42-2.124-1.059l-1.24 1.458c.883 1.082 2.052 1.553 3.396 1.553 2.046 0 3.256-1.059 3.256-2.788l-.001-.019zm-9.336.195c-.287.48-.72.84-1.268.84-.714 0-1.125-.48-1.125-1.512V11.85H7.95v6.084c0 2.052 1.134 3.012 2.82 3.012 1.233 0 2.19-.645 2.673-1.599l-.745-.876z"/></svg>
-                        JavaScript ES6
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        Interactive Quiz Logic
-                      </span>
-                    </div>
+            <!-- DOSSIER 6 : LIRE POUR EXISTER -->
+            <article class="project-case-file" id="case-lire" onclick="openProjectDetail('lire')" role="button" tabindex="0">
+              <div class="pushpin case-pin" id="pin-lire" aria-hidden="true"></div>
+              <div class="case-file-header">
+                <span class="case-id-tag">DOSSIER N° 06</span>
+                <h2 class="case-title">LIRE POUR EXISTER</h2>
+                <span class="case-subtitle" data-i18n="projects.p6sub">Association littéraire</span>
+              </div>
 
-                    <div class="project-card-actions">
-                      <a href="https://github.com/Whereisdev/PrepaBac-Quizz" target="_blank" rel="noopener noreferrer" class="btn-ide btn-primary">
-                        <span data-i18n="projects.btnViewProject">view-project</span>
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                      </a>
-                      <a href="https://github.com/Whereisdev/PrepaBac-Quizz" target="_blank" rel="noopener noreferrer" class="btn-ide btn-secondary">
-                        <span data-i18n="projects.btnViewCode">view-code</span>
-                      </a>
-                    </div>
-                  </div>
+              <div class="case-preview-frame">
+                <img src="Projet2.png" alt="Aperçu Lire pour exister" loading="lazy">
+              </div>
 
-                  <div class="project-card-preview">
-                    <div class="device-mockup-frame laptop">
-                      <img src="Projet3.png" alt="Aperçu PrepaBac Quizz" class="project-screenshot" loading="lazy">
-                    </div>
-                  </div>
-                </div>
-              </article>
+              <p class="case-desc" data-i18n="projects.p6desc">
+                Site vitrine éditorial mettant l'accent sur la typographie, la lisibilité et des animations d'interface soignées.
+              </p>
 
-              <!-- PROJET 6 : LIRE POUR EXISTER -->
-              <article class="project-entry" id="project-lire">
-                <h3 class="project-index-tag"><span data-i18n="projects.labelProject">Project</span> 6 <span class="syntax-comment">// _Lire-pour-exister</span></h3>
-                
-                <div class="project-ide-card">
-                  <div class="project-card-info">
-                    <div class="project-brand-row">
-                      <div class="project-badge-icon icon-lire">
-                        <span>L</span>
-                      </div>
-                      <div class="project-title-meta">
-                        <h4 class="project-heading" data-i18n="projects.lireTitle">LIRE POUR EXISTER</h4>
-                        <span class="project-subheading" data-i18n="projects.lireSub">LITERARY ASSOCIATION WEBSITE</span>
-                      </div>
-                    </div>
+              <div class="case-tech-tags">
+                <span class="case-tech-badge">HTML5</span>
+                <span class="case-tech-badge">CSS3</span>
+                <span class="case-tech-badge">Animations UI</span>
+              </div>
 
-                    <p class="project-desc" data-i18n="projects.lireDesc">
-                      A literary association needed a clean, culturally appropriate web presence. I built a polished showcase site with careful attention to typography, readability and subtle CSS animations. The goal was to let the writing and mission speak, without the design getting in the way.
-                    </p>
+              <div class="case-action-row">
+                <button type="button" class="btn-open-case" aria-label="Ouvrir le dossier Lire pour exister">
+                  <span data-i18n="projects.btnOpen">Ouvrir le dossier</span>
+                  <span>→</span>
+                </button>
+                <span class="case-status-indicator" data-i18n="projects.statusOpenSource">[Open Source]</span>
+              </div>
+            </article>
 
-                    <p class="project-focus-tag"><strong data-i18n="projects.labelWhatILearned">// What I learned:</strong> <span data-i18n="projects.lireLearned">Typography as design · CSS animations · designing for content that has meaning</span></p>
+          </div>
 
-                    <div class="project-tech-pills">
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#E34F26"><path d="M1.5 0h21l-1.9 21.2-8.6 2.8-8.6-2.8L1.5 0zm16.5 6.4H6l.4 4.5h10.8l-.5 5.8-4.2 1.3-4.2-1.3-.3-2.9H5.8l.5 5.1 5.7 1.8 5.7-1.8 1.1-12.6z"/></svg>
-                        HTML5
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#1572B6"><path d="M1.5 0h21l-1.9 21.2-8.6 2.8-8.6-2.8L1.5 0zm16.4 6.4H6.1l.3 3.6h10.9l-.4 4.5-4.4 1.3-4.4-1.3-.3-2.6H5.4l.5 4.8 6.6 2 6.6-2 1.3-12.3z"/></svg>
-                        CSS3
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#F7DF1E"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.621-1.554-1.288 0-.438.353-.742.922-.742.597 0 1.25.26 1.725.689l1.163-1.464c-.72-.733-1.782-1.066-2.91-1.066-1.859 0-3.092 1.095-3.092 2.76 0 1.583 1.026 2.385 2.665 3.033.771.309 1.487.65 1.487 1.353 0 .54-.486.852-1.17.852-.84 0-1.554-.42-2.124-1.059l-1.24 1.458c.883 1.082 2.052 1.553 3.396 1.553 2.046 0 3.256-1.059 3.256-2.788l-.001-.019zm-9.336.195c-.287.48-.72.84-1.268.84-.714 0-1.125-.48-1.125-1.512V11.85H7.95v6.084c0 2.052 1.134 3.012 2.82 3.012 1.233 0 2.19-.645 2.673-1.599l-.745-.876z"/></svg>
-                        JavaScript
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#EC4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                        Animations UI
-                      </span>
-                    </div>
+        </div>
+      </section>
 
-                    <div class="project-card-actions">
-                      <a href="https://github.com/Whereisdev/Landing-page-Lire-pour-exister-" target="_blank" rel="noopener noreferrer" class="btn-ide btn-primary">
-                        <span data-i18n="projects.btnViewProject">view-project</span>
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                      </a>
-                      <a href="https://github.com/Whereisdev/Landing-page-Lire-pour-exister-" target="_blank" rel="noopener noreferrer" class="btn-ide btn-secondary">
-                        <span data-i18n="projects.btnViewCode">view-code</span>
-                      </a>
-                    </div>
-                  </div>
 
-                  <div class="project-card-preview">
-                    <div class="device-mockup-frame laptop">
-                      <img src="Projet2.png" alt="Aperçu Lire pour exister" class="project-screenshot" loading="lazy">
-                    </div>
-                  </div>
-                </div>
-              </article>
+      <!-- ------------------------------------------------------------------
+           4. COMPÉTENCES — L'INVENTAIRE TECHNIQUE (BOÎTE À OUTILS)
+           ------------------------------------------------------------------ -->
+      <section class="tab-view" id="view-skills" aria-labelledby="skills-heading">
+        <div class="skills-folder">
+          <div class="skills-sheet">
+            
+            <div class="skills-header">
+              <h1 id="skills-heading" data-i18n="skills.title">Boîte à outils &amp; Inventaire technique</h1>
+              <p data-i18n="skills.subtitle">Compétences appliquées dans des projets réels et axes d'approfondissement actif.</p>
+            </div>
 
-              <!-- PROJET 7 : PORTFOLIO -->
-              <article class="project-entry" id="project-portfolio">
-                <h3 class="project-index-tag"><span data-i18n="projects.labelProject">Project</span> 7 <span class="syntax-comment">// _Portfolio</span></h3>
-                
-                <div class="project-ide-card">
-                  <div class="project-card-info">
-                    <div class="project-brand-row">
-                      <div class="project-badge-icon icon-portfolio">
-                        <span>P</span>
-                      </div>
-                      <div class="project-title-meta">
-                        <h4 class="project-heading" data-i18n="projects.portfolioTitle">PORTFOLIO</h4>
-                        <span class="project-subheading" data-i18n="projects.portfolioSub">PERSONAL PORTFOLIO</span>
-                      </div>
-                    </div>
+            <div class="inventory-grid">
+              
+              <!-- Front-end -->
+              <div class="inventory-card">
+                <h2 class="inventory-card-title">
+                  <span>💻</span>
+                  <span data-i18n="skills.catFront">FRONT-END</span>
+                </h2>
+                <p class="inventory-card-subtitle" data-i18n="skills.subFront">Interfaces &amp; intégration moderne</p>
+                <ul class="inventory-items-list">
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">HTML5</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">CSS3 / Responsive</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">JavaScript ES6+</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">React.js</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">Next.js</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">Tailwind CSS</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                </ul>
+              </div>
 
-                    <p class="project-desc" data-i18n="projects.portfolioDesc">
-                      This portfolio. Built with HTML, CSS and vanilla JavaScript, designed to look like a VS Code interface. I built it to showcase my work and practice frontend architecture without any framework. Every section, animation and interaction was written from scratch.
-                    </p>
+              <!-- Back-end -->
+              <div class="inventory-card">
+                <h2 class="inventory-card-title">
+                  <span>⚙️</span>
+                  <span data-i18n="skills.catBack">BACK-END &amp; APIS</span>
+                </h2>
+                <p class="inventory-card-subtitle" data-i18n="skills.subBack">Logique serveur &amp; flux de données</p>
+                <ul class="inventory-items-list">
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">Node.js</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">Express</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">API REST</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">PHP</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">Architecture endpoints</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                </ul>
+              </div>
 
-                    <p class="project-focus-tag"><strong data-i18n="projects.labelWhatILearned">// What I learned:</strong> <span data-i18n="projects.portfolioLearned">Tab navigation with hash routing · IDE-style CSS architecture · lightweight bilingual i18n system</span></p>
-
-                    <div class="project-tech-pills">
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#E34F26"><path d="M1.5 0h21l-1.9 21.2-8.6 2.8-8.6-2.8L1.5 0zm16.5 6.4H6l.4 4.5h10.8l-.5 5.8-4.2 1.3-4.2-1.3-.3-2.9H5.8l.5 5.1 5.7 1.8 5.7-1.8 1.1-12.6z"/></svg>
-                        HTML5
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#1572B6"><path d="M1.5 0h21l-1.9 21.2-8.6 2.8-8.6-2.8L1.5 0zm16.4 6.4H6.1l.3 3.6h10.9l-.4 4.5-4.4 1.3-4.4-1.3-.3-2.6H5.4l.5 4.8 6.6 2 6.6-2 1.3-12.3z"/></svg>
-                        CSS3
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#F7DF1E"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.621-1.554-1.288 0-.438.353-.742.922-.742.597 0 1.25.26 1.725.689l1.163-1.464c-.72-.733-1.782-1.066-2.91-1.066-1.859 0-3.092 1.095-3.092 2.76 0 1.583 1.026 2.385 2.665 3.033.771.309 1.487.65 1.487 1.353 0 .54-.486.852-1.17.852-.84 0-1.554-.42-2.124-1.059l-1.24 1.458c.883 1.082 2.052 1.553 3.396 1.553 2.046 0 3.256-1.059 3.256-2.788l-.001-.019zm-9.336.195c-.287.48-.72.84-1.268.84-.714 0-1.125-.48-1.125-1.512V11.85H7.95v6.084c0 2.052 1.134 3.012 2.82 3.012 1.233 0 2.19-.645 2.673-1.599l-.745-.876z"/></svg>
-                        JavaScript ES6+
-                      </span>
-                      <span class="tech-pill">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="14" height="11" rx="2"/><rect x="14" y="8" width="8" height="13" rx="2"/></svg>
-                        Responsive Design
-                      </span>
-                    </div>
-
-                    <div class="project-card-actions">
-                      <a href="https://github.com/Whereisdev" target="_blank" rel="noopener noreferrer" class="btn-ide btn-primary">
-                        <span data-i18n="projects.btnViewProject">view-project</span>
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                      </a>
-                      <a href="https://github.com/Whereisdev/Portfolio-" target="_blank" rel="noopener noreferrer" class="btn-ide btn-secondary">
-                        <span data-i18n="projects.btnViewCode">view-code</span>
-                      </a>
-                    </div>
-                  </div>
-
-                  <div class="project-card-preview">
-                    <div class="device-mockup-frame laptop">
-                      <img src="Projet1.png" alt="Aperçu Portfolio" class="project-screenshot" loading="lazy">
-                    </div>
-                  </div>
-                </div>
-              </article>
+              <!-- Données & Outils -->
+              <div class="inventory-card">
+                <h2 class="inventory-card-title">
+                  <span>🗄️</span>
+                  <span data-i18n="skills.catData">DONNÉES &amp; OUTILS</span>
+                </h2>
+                <p class="inventory-card-subtitle" data-i18n="skills.subData">Persistance &amp; environnement de travail</p>
+                <ul class="inventory-items-list">
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">SQL / MySQL</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">PostgreSQL / Supabase</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">Git &amp; GitHub</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.daily">Quotidien</span>
+                  </li>
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">Linux / Terminal</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">Postman</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                  <li class="inventory-skill-item">
+                    <span class="skill-item-name">React Native (Mobile)</span>
+                    <span class="skill-item-tag in-projects" data-i18n="skills.inProjects">Pratiqué</span>
+                  </li>
+                </ul>
+              </div>
 
             </div>
+
+            <!-- Bandeau approfondissement actif -->
+            <div class="debrief-box">
+              <h3 class="debrief-box-title" data-i18n="skills.deepeningTitle">
+                <span>🔍</span>
+                <span>COMPÉTENCES EN COURS D'APPROFONDISSEMENT ACTIF</span>
+              </h3>
+              <p class="debrief-box-text" data-i18n="skills.deepeningText">
+                Je ne prétends pas maîtriser ce que je commence tout juste à aborder. 
+                Actuellement, je consacre du temps chaque semaine à consolider : 
+                <strong>TypeScript</strong> pour le typage statique rigoureux, 
+                les <strong>tests automatisés</strong> (unitaires et d'intégration) 
+                et les <strong>bonnes pratiques d'architecture logicielle</strong>.
+              </p>
+            </div>
+
           </div>
         </div>
       </section>
 
 
-      <!-- ============================================ -->
-      <!-- SECTION 4 : _CONTACT-ME                      -->
-      <!-- ============================================ -->
-      <section class="tab-view" id="view-contact">
-        <div class="split-layout contact-layout">
+      <!-- ------------------------------------------------------------------
+           5. CONTACT — FICHE DE TRANSMISSION & ÉCHANGE
+           ------------------------------------------------------------------ -->
+      <section class="tab-view" id="view-contact" aria-labelledby="contact-heading">
+        <div class="contact-sheet">
           
-          <!-- Contact Sidebar -->
-          <aside class="sidebar contact-sidebar">
-            <div class="sidebar-content">
-              <div class="tree-section open">
-                <div class="tree-header">
-                  <span class="tree-arrow">▼</span>
-                  <span class="tree-title" data-i18n="contact.sidebarTitle">contacts</span>
-                </div>
-                <div class="tree-list">
-                  <a href="mailto:ibore21@gmail.com" class="tree-contact-link">
-                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    <span>ibore21@gmail.com</span>
-                  </a>
-                  <a href="https://github.com/Whereisdev" target="_blank" rel="noopener noreferrer" class="tree-contact-link">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                    <span>Whereisdev</span>
-                  </a>
-                  <a href="https://www.linkedin.com/in/ibrahim-bore-3867b8328" target="_blank" rel="noopener noreferrer" class="tree-contact-link">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                    <span>Ibrahim Boré</span>
-                  </a>
-                </div>
-              </div>
+          <div class="contact-header">
+            <h1 id="contact-heading" data-i18n="contact.title">On échange ?</h1>
+            <p data-i18n="contact.subtitle">
+              Je cherche une opportunité concrète pour apprendre, contribuer activement et progresser au sein d'une équipe.
+            </p>
+          </div>
 
-              <div class="sidebar-avatar-card">
-                <img src="avatar-contact.png" alt="Avatar contact" class="sidebar-avatar-img">
-                <p class="sidebar-avatar-caption" data-i18n="contact.sidebarAvatarCaption">// Let's build something.</p>
-              </div>
-            </div>
-          </aside>
-
-          <!-- Middle: Interactive Form -->
-          <div class="contact-form-pane">
-            <div class="editor-tabs">
-              <div class="editor-tab active">
-                <span class="file-name" data-i18n="contact.tabFileName">contact-form.js</span>
-                <span class="tab-close">✕</span>
-              </div>
-            </div>
-
-            <div class="form-wrapper-inner">
-              <p class="form-intro-comment" data-i18n="contact.formIntro">// If you're building something and need a junior developer who is serious about the work — I'd be glad to talk.</p>
-              
-              <form class="ide-form" id="contactForm" novalidate>
-                
+          <div class="contact-layout-grid">
+            
+            <!-- Formulaire de contact -->
+            <div class="contact-form-box">
+              <form id="contactForm" novalidate>
                 <div class="form-group">
-                  <label for="inputName" class="form-label" data-i18n="contact.labelName">_name:</label>
-                  <input type="text" id="inputName" name="name" class="form-input" placeholder="Your name" data-i18n-placeholder="contact.placeholderName" required minlength="2" maxlength="40">
-                  <span class="form-error" id="error-name"></span>
+                  <label for="inputName" class="form-label" data-i18n="contact.labelName">Votre nom :</label>
+                  <input type="text" id="inputName" name="name" class="form-input" placeholder="Ex. Sophie Martin" required minlength="2" maxlength="50">
+                  <span class="form-error" id="error-name" aria-live="polite"></span>
                 </div>
 
                 <div class="form-group">
-                  <label for="inputEmail" class="form-label" data-i18n="contact.labelEmail">_email:</label>
-                  <input type="email" id="inputEmail" name="email" class="form-input" placeholder="your.email@example.com" data-i18n-placeholder="contact.placeholderEmail" required>
-                  <span class="form-error" id="error-email"></span>
+                  <label for="inputEmail" class="form-label" data-i18n="contact.labelEmail">Votre adresse email :</label>
+                  <input type="email" id="inputEmail" name="email" class="form-input" placeholder="sophie@entreprise.com" required>
+                  <span class="form-error" id="error-email" aria-live="polite"></span>
                 </div>
 
                 <div class="form-group">
-                  <label for="inputMessage" class="form-label" data-i18n="contact.labelMessage">_message:</label>
-                  <textarea id="inputMessage" name="message" class="form-input form-textarea" rows="6" placeholder="Tell me about what you're building and what you're looking for..." data-i18n-placeholder="contact.placeholderMessage" required minlength="5"></textarea>
-                  <span class="form-error" id="error-message"></span>
+                  <label for="inputMessage" class="form-label" data-i18n="contact.labelMessage">Votre message :</label>
+                  <textarea id="inputMessage" name="message" class="form-textarea" rows="5" placeholder="Parlez-moi de votre projet, de vos besoins ou de votre équipe..." required minlength="10"></textarea>
+                  <span class="form-error" id="error-message" aria-live="polite"></span>
                 </div>
 
                 <div class="form-submit-row">
-                  <button type="submit" class="btn-ide btn-primary" id="btnSubmitMessage">
-                    <span data-i18n="contact.btnSend">send-message</span>
+                  <button type="submit" class="btn-stamp-primary" id="btnSubmitMessage">
+                    <span data-i18n="contact.btnSend">Envoyer le message</span>
+                    <span>→</span>
                   </button>
-                  <span class="form-status" id="formStatus"></span>
+                  <span class="form-status" id="formStatus" aria-live="polite"></span>
                 </div>
-
               </form>
             </div>
-          </div>
 
-          <!-- Right Column: Live Code Preview -->
-          <div class="contact-code-pane">
-            <div class="editor-tabs">
-              <div class="editor-tab">
-                <span class="file-name" data-i18n="contact.previewFileName">preview.js</span>
+            <!-- Canaux de contact directs & coordonnées officielles -->
+            <aside class="contact-meta-card">
+              <div class="direct-channels-box">
+                <h2 data-i18n="contact.directChannelsTitle">CANAUX DIRECTS</h2>
+                
+                <a href="mailto:ibore21@gmail.com" class="channel-link">
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <span>ibore21@gmail.com</span>
+                </a>
+
+                <a href="https://github.com/Whereisdev" target="_blank" rel="noopener noreferrer" class="channel-link">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <span>github.com/Whereisdev</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/ibrahim-bore-3867b8328" target="_blank" rel="noopener noreferrer" class="channel-link">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                  <span>linkedin.com/in/ibrahim-bore</span>
+                </a>
+
+                <a href="mailto:ibore21@gmail.com?subject=Demande%20de%20CV%20-%20Ibrahim%20Bor%C3%A9" class="channel-link">
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-i18n="contact.askCv">Demander le CV complet</span>
+                </a>
               </div>
-            </div>
 
-            <div class="live-code-container">
-              <div class="line-numbers" id="contactLineNumbers"></div>
-              <pre class="live-code-pre"><code id="liveCodeSnippet">
-<span class="syntax-keyword">const</span> <span class="syntax-variable">button</span> = <span class="syntax-keyword">document</span>.<span class="syntax-function">querySelector</span>(<span class="syntax-string">'#btnSubmitMessage'</span>);
+              <div class="polaroid-frame">
+                <div class="paperclip" aria-hidden="true"></div>
+                <img src="avatar-contact.png" alt="Ibrahim Boré" class="polaroid-img" width="280" height="220">
+                <p class="polaroid-caption" data-i18n="contact.polaroidCaption">Construire des projets réels</p>
+              </div>
+            </aside>
 
-<span class="syntax-keyword">const</span> <span class="syntax-variable">message</span> = {
-  <span class="syntax-property">name</span>: <span class="syntax-string" id="codeValName">""</span>,
-  <span class="syntax-property">email</span>: <span class="syntax-string" id="codeValEmail">""</span>,
-  <span class="syntax-property">message</span>: <span class="syntax-string" id="codeValMessage">""</span>,
-  <span class="syntax-property">date</span>: <span class="syntax-string" id="codeValDate">"Today"</span>
-};
-
-<span class="syntax-variable">button</span>.<span class="syntax-function">addEventListener</span>(<span class="syntax-string">'click'</span>, () =&gt; {
-  <span class="syntax-variable">form</span>.<span class="syntax-function">send</span>(<span class="syntax-variable">message</span>);
-});</code></pre>
-            </div>
           </div>
 
         </div>
@@ -1065,29 +822,99 @@
 
     </main>
 
-    <!-- Barre inférieure Status Bar (Footer) -->
-    <footer class="ide-footer">
+    <!-- ====================================================================
+         PIED DE PAGE : BORDEREAU D'ARCHIVES
+         ==================================================================== -->
+    <footer class="archive-footer">
       <div class="footer-left">
-        <span class="footer-label" data-i18n="footer.findMeIn">find me in:</span>
-        <a href="https://github.com/Whereisdev" target="_blank" rel="noopener noreferrer" class="footer-social-icon" title="GitHub">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/ibrahim-bore-3867b8328" target="_blank" rel="noopener noreferrer" class="footer-social-icon" title="LinkedIn">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-        </a>
-        <a href="mailto:ibore21@gmail.com" class="footer-social-icon" title="Email direct">
-          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-        </a>
+        <span class="footer-stamp-text" data-i18n="footer.status">DOSSIER SOUMIS · IBRAHIM BORÉ · DÉVELOPPEUR FULLSTACK JUNIOR</span>
       </div>
-
-      <div class="footer-right">
-        <a href="https://github.com/Whereisdev" target="_blank" rel="noopener noreferrer" class="footer-user-link">
-          <span>@Whereisdev</span>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
+      <div class="footer-social-links">
+        <a href="https://github.com/Whereisdev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>·</span>
+        <a href="https://www.linkedin.com/in/ibrahim-bore-3867b8328" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span>·</span>
+        <a href="mailto:ibore21@gmail.com">ibore21@gmail.com</a>
       </div>
     </footer>
 
+  </div>
+
+
+  <!-- ====================================================================
+       MODAL : VUE DÉTAILLÉE D'UN DOSSIER DE PROJET
+       ==================================================================== -->
+  <div class="project-modal-backdrop" id="projectModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+    <div class="project-modal-folder">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Fermer le dossier">✕</button>
+      
+      <div class="modal-inner-sheet">
+        <div class="modal-folder-header">
+          <div class="modal-title-wrap">
+            <h2 id="modalProjectTitle">TASKFLOW</h2>
+            <p id="modalProjectCategory">Gestionnaire de tâches collaboratif</p>
+          </div>
+          <span class="modal-stamp-badge" id="modalProjectStatus">DOSSIER CLÔTURÉ</span>
+        </div>
+
+        <div class="modal-large-preview">
+          <img src="" alt="" id="modalProjectImage">
+        </div>
+
+        <!-- Les 4 blocs de débriefing de l'enquête -->
+        <div class="modal-debrief-grid">
+          <div class="debrief-box">
+            <h3 class="debrief-box-title">
+              <span>📌</span>
+              <span data-i18n="modal.labelNeed">LE BESOIN :</span>
+            </h3>
+            <p class="debrief-box-text" id="modalProjectNeed">-</p>
+          </div>
+
+          <div class="debrief-box">
+            <h3 class="debrief-box-title">
+              <span>💡</span>
+              <span data-i18n="modal.labelSolution">LA SOLUTION :</span>
+            </h3>
+            <p class="debrief-box-text" id="modalProjectSolution">-</p>
+          </div>
+
+          <div class="debrief-box">
+            <h3 class="debrief-box-title">
+              <span>🛠️</span>
+              <span data-i18n="modal.labelContrib">MA CONTRIBUTION :</span>
+            </h3>
+            <p class="debrief-box-text" id="modalProjectContrib">-</p>
+          </div>
+
+          <div class="debrief-box">
+            <h3 class="debrief-box-title">
+              <span>📈</span>
+              <span data-i18n="modal.labelLearned">CE QUE J'AI APPRIS :</span>
+            </h3>
+            <p class="debrief-box-text" id="modalProjectLearned">-</p>
+          </div>
+        </div>
+
+        <div class="modal-footer-actions">
+          <div class="modal-tech-pills" id="modalTechPills">
+            <!-- Rendu dynamique des technos -->
+          </div>
+
+          <div class="modal-buttons-group">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-stamp-primary" id="modalDemoLink">
+              <span data-i18n="modal.btnDemo">Voir la démo en ligne</span>
+              <span>↗</span>
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-stamp-secondary" id="modalCodeLink">
+              <span data-i18n="modal.btnCode">Voir le code</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
   </div>
 
   <script src="translations.js"></script>
