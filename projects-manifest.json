@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-06T12:06:33.627Z",
+  "projects": {
+    "bio-archi": {
+      "folder": "bio-archi",
+      "name": "Bio Archi",
+      "media": [
+        {
+          "order": 1,
+          "type": "image",
+          "section": "Homepage",
+          "src": "projects/bio-archi/01-homepage.png"
+        }
+      ]
+    },
+    "couverture-vasseur": {
+      "folder": "couverture-vasseur",
+      "name": "Couverture Vasseur",
+      "media": [
+        {
+          "order": 1,
+          "type": "image",
+          "section": "Landing Page",
+          "src": "projects/couverture-vasseur/01-landing-page.png"
+        }
+      ]
+    },
+    "kalanso": {
+      "folder": "kalanso",
+      "name": "Kalanso",
+      "media": [
+        {
+          "order": 1,
+          "type": "image",
+          "section": "Mobile App",
+          "src": "projects/kalanso/01-mobile-app.jpg"
+        }
+      ]
+    },
+    "lire-pour-exister": {
+      "folder": "lire-pour-exister",
+      "name": "Lire Pour Exister",
+      "media": [
+        {
+          "order": 1,
+          "type": "image",
+          "section": "Landing Page",
+          "src": "projects/lire-pour-exister/01-landing-page.png"
+        }
+      ]
+    },
+    "prepabac-quizz": {
+      "folder": "prepabac-quizz",
+      "name": "Prepabac Quizz",
+      "media": [
+        {
+          "order": 1,
+          "type": "image",
+          "section": "Quiz Interface",
+          "src": "projects/prepabac-quizz/01-quiz-interface.png"
+        }
+      ]
+    },
+    "sushitime": {
+      "folder": "sushitime",
+      "name": "Sushitime",
+      "media": [
+        {
+          "order": 1,
+          "type": "image",
+          "section": "Landing Page",
+          "src": "projects/sushitime/01-landing-page.png"
+        }
+      ]
+    }
+  }
+}

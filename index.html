@@ -8,15 +8,17 @@
   <meta property="og:description" content="Ibrahim Boré — Développeur fullstack junior. Je conçois des expériences web utiles et complètes, du front-end au back-end.">
   <meta property="og:type" content="website">
   <title>Ibrahim Boré — Développeur Full-Stack Junior | Portfolio</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
   
   <!-- Polices Google : IBM Plex Mono (machine à écrire/étiquettes), Source Sans 3 (lecture claire), Caveat (notes manuscrites) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="is-home">
 
   <!-- Calque d'éclairage : Faisceau chaud de lampe de bureau -->
   <div class="lamp-light-overlay" id="lampOverlay" aria-hidden="true"></div>
@@ -80,129 +82,106 @@
     <main>
 
       <!-- ------------------------------------------------------------------
-           1. ACCUEIL — COUVERTURE DU DOSSIER DE CANDIDATURE
+           1. ACCUEIL — MINIMALIST EDITORIAL HOMEPAGE
            ------------------------------------------------------------------ -->
       <section class="tab-view active" id="view-hello" aria-labelledby="home-heading">
-        <div class="folder-cover-wrap">
-          <div class="dossier-folder">
-            <div class="dossier-tab-header" data-i18n="home.tabHeader">DOSSIER DE CANDIDATURE — 2025</div>
-            
-            <div class="dossier-inner-sheet">
-              <div class="dossier-grid">
-                
-                <div class="dossier-main-col">
-                  <span class="dossier-badge-category" data-i18n="home.badge">DOSSIER DE CANDIDATURE</span>
-                  <h1 class="dossier-title" id="home-heading" data-i18n-html="home.title">
-                    Je construis des expériences web <span class="highlight-red">utiles.</span>
-                  </h1>
-                  
-                  <p class="dossier-subtitle" data-i18n="home.subtitle">
-                    Portfolio d'Ibrahim Boré — Développeur fullstack junior
-                  </p>
-                  
-                  <p class="dossier-intro-text" data-i18n="home.intro">
-                    Junior avec une réelle volonté de concevoir, apprendre et résoudre des problématiques concrètes. 
-                    Je travaille sur l'ensemble de la chaîne, du front-end aux API et bases de données, à la recherche 
-                    d'une équipe solide pour progresser.
-                  </p>
+        <!-- Dedicated full-viewport background layer for video -->
+        <div class="home-video-layer" aria-hidden="true">
+          <video class="home-bg-video" id="homeBgVideo" src="Apple-Town-Hall-Meeting_jvgchs_tel5bs.mp4" loop playsinline preload="metadata"></video>
+          <div class="home-video-overlay"></div>
+        </div>
 
-                  <div class="dossier-actions">
-                    <button type="button" class="btn-stamp-primary" onclick="switchTab('projects')">
-                      <span data-i18n="home.btnProjects">Explorer mes projets</span>
-                      <span>→</span>
-                    </button>
-                    <a href="mailto:ibore21@gmail.com?subject=Demande%20de%20CV%20-%20Ibrahim%20Bor%C3%A9" class="btn-stamp-secondary">
-                      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                      <span data-i18n="home.btnCv">Consulter mon CV</span>
-                    </a>
-                  </div>
+        <div class="home-stage">
+          <!-- Mobile navigation toggle & backdrop -->
+          <button type="button" class="home-mobile-nav-toggle" id="homeMobileNavToggle" aria-label="Open navigation menu" aria-expanded="false">
+            <svg class="home-menu-icon-open" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="8" x2="20" y2="8"></line>
+              <line x1="4" y1="16" x2="20" y2="16"></line>
+            </svg>
+            <svg class="home-menu-icon-close" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+          <div class="home-nav-backdrop" id="homeNavBackdrop" aria-hidden="true"></div>
 
-                  <div class="postit-note">
-                    <div class="scotch-tape"></div>
-                    <span data-i18n="home.postit">Curieux, rigoureux, en apprentissage continu</span>
-                  </div>
-                </div>
+          <!-- Compact vertical navigation (upper-right) -->
+          <nav class="home-nav" aria-label="Primary navigation">
+            <button type="button" class="home-nav-item" data-tab="projects">
+              <svg class="home-nav-arrow" viewBox="0 0 24 24" width="13" height="13" fill="none" aria-hidden="true"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Work</span>
+            </button>
+            <button type="button" class="home-nav-item" data-tab="about">
+              <svg class="home-nav-arrow" viewBox="0 0 24 24" width="13" height="13" fill="none" aria-hidden="true"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>About</span>
+            </button>
+            <a href="mailto:ibore21@gmail.com" class="home-nav-item home-nav-email" data-email="ibore21@gmail.com">Email</a>
+            <a href="https://github.com/Whereisdev" target="_blank" rel="noopener noreferrer" class="home-nav-item">
+              <svg class="home-nav-arrow" viewBox="0 0 24 24" width="13" height="13" fill="none" aria-hidden="true"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/ibrahim-bore-3867b8328" target="_blank" rel="noopener noreferrer" class="home-nav-item">
+              <svg class="home-nav-arrow" viewBox="0 0 24 24" width="13" height="13" fill="none" aria-hidden="true"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </nav>
 
-                <aside class="dossier-aside">
-                  <!-- Photo Polaroid avec trombone -->
-                  <div class="polaroid-frame">
-                    <div class="paperclip" aria-hidden="true"></div>
-                    <img src="avatar1.png" alt="Photo Ibrahim Boré" class="polaroid-img" width="300" height="250">
-                    <p class="polaroid-caption" data-i18n="home.polaroidCaption">Toujours apprendre, toujours construire</p>
-                  </div>
+          <!-- Centered editorial content -->
+          <div class="home-content">
+            <!-- A. Identity -->
+            <header class="home-identity">
+              <button type="button" class="home-avatar-wrap" id="themeToggleBtn" aria-label="Switch to light theme" title="Toggle theme">
+                <img src="avatar-home.jpg" alt="Ibrahim Boré" class="home-avatar" width="52" height="52">
+              </button>
+              <h1 class="home-intro" id="home-heading">
+                <span class="home-intro-name">Hi, I'm Ibrahim Boré.</span>
+                <span class="home-intro-role">A software developer from <span class="home-mali-trigger" tabindex="0">Mali<svg class="home-mali-map" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><path pathLength="1" d="M38 9 L46 9 L74 34 L78 39 L83 41 L83 47 L88 47 L88 64 L84 68 L66 68 L56 74 L47 82 L42 91 L31 89 L26 80 L18 83 L13 75 L14 66 L44 66 Z"/></svg></span>.</span>
+              </h1>
+            </header>
 
-                  <!-- Fiche d'axes forts -->
-                  <div class="keywords-card">
-                    <div class="keywords-card-title" data-i18n="home.focusTitle">VALEURS &amp; MÉTHODE</div>
-                    <p class="keywords-list" data-i18n-html="home.focusList">
-                      • DÉVELOPPEMENT WEB<br>
-                      • CLARTÉ &amp; ERGONOMIE<br>
-                      • RÉSOLUTION DE PROBLÈMES<br>
-                      • TRAVAIL EN ÉQUIPE<br>
-                      • APPRENTISSAGE RÉGULIER
-                    </p>
-                  </div>
+            <!-- C. Personal statement -->
+            <div class="home-statement-block">
+              <p class="home-label">I aspire to:</p>
+              <blockquote class="home-statement">
+                <span class="home-highlight-line">Understand how things work,</span>
+                <span class="home-highlight-line">build something meaningful,</span>
+                <span class="home-highlight-line">and put it out there.</span>
+              </blockquote>
+            </div>
 
-                  <!-- Post-it jaune de citation -->
-                  <div class="postit-quote">
-                    <span data-i18n="home.quote">« Des projets d'aujourd'hui pour un meilleur avenir. »</span>
-                  </div>
-                </aside>
+            <!-- D. Selected Work -->
+            <div class="home-selected-work">
+              <p class="home-label">Selected Work</p>
+              <ul class="home-work-list" aria-label="Selected completed projects">
+                <li class="home-work-item">
+                  <span class="home-work-meta home-work-date" aria-hidden="true">2024</span>
+                  <a href="https://bioarchi-mali.com" target="_blank" rel="noopener noreferrer" class="home-work-link">
+                    <span>Bio Archi</span>
+                    <svg class="home-work-arrow" viewBox="0 0 24 24" width="13" height="13" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                  <span class="home-work-meta home-work-role" aria-hidden="true">Web Developer</span>
+                </li>
+                <li class="home-work-item">
+                  <span class="home-work-meta home-work-date" aria-hidden="true">2025</span>
+                  <a href="https://sushimebko.vercel.app" target="_blank" rel="noopener noreferrer" class="home-work-link">
+                    <span>SushiTime</span>
+                    <svg class="home-work-arrow" viewBox="0 0 24 24" width="13" height="13" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                  <span class="home-work-meta home-work-role" aria-hidden="true">Frontend Developer</span>
+                </li>
+                <li class="home-work-item">
+                  <span class="home-work-meta home-work-date" aria-hidden="true">2025 – 2026</span>
+                  <span class="home-work-link" tabindex="0">
+                    <span>Baara</span>
+                    <svg class="home-work-arrow" viewBox="0 0 24 24" width="13" height="13" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="home-work-meta home-work-role" aria-hidden="true">Developer</span>
+                </li>
+              </ul>
+            </div>
 
-              </div>
-
-              <!-- Bandeau de projets sélectionnés rapides -->
-              <div class="selected-works-strip">
-                <div class="strip-title-row">
-                  <h2 class="strip-heading" data-i18n="home.stripTitle">PROJETS SÉLECTIONNÉS</h2>
-                  <span class="strip-sub" data-i18n="home.stripSub">DES IDÉES CONCRÈTES, DU CODE EN PRODUCTION</span>
-                </div>
-
-                <div class="strip-grid">
-                  <!-- Projet 1 -->
-                  <div class="strip-item-card" onclick="openProjectDetail('sushimebko')">
-                    <div class="strip-thumb-wrap">
-                      <img src="Sushitimebko.png" alt="Sushimebko" loading="lazy">
-                    </div>
-                    <h3 class="strip-card-title">SUSHIMEBKO</h3>
-                    <p class="strip-card-desc" data-i18n="home.p1desc">Site vitrine de restaurant axé sur la valorisation de la marque et la clarté du menu.</p>
-                    <div class="strip-card-techs">
-                      <span class="tech-tag-mini">React</span>
-                      <span class="tech-tag-mini">Responsive</span>
-                      <span class="tech-tag-mini">CSS</span>
-                    </div>
-                  </div>
-
-                  <!-- Projet 2 -->
-                  <div class="strip-item-card" onclick="openProjectDetail('bioarchi')">
-                    <div class="strip-thumb-wrap">
-                      <img src="bioarchi.png" alt="BioArchi Mali" loading="lazy">
-                    </div>
-                    <h3 class="strip-card-title">BIOARCHI MALI</h3>
-                    <p class="strip-card-desc" data-i18n="home.p2desc">Site vitrine pour studio d'architecture, structurant un portfolio de projets soigné.</p>
-                    <div class="strip-card-techs">
-                      <span class="tech-tag-mini">HTML/CSS</span>
-                      <span class="tech-tag-mini">JavaScript</span>
-                      <span class="tech-tag-mini">Portfolio</span>
-                    </div>
-                  </div>
-
-                  <!-- Projet 3 -->
-                  <div class="strip-item-card" onclick="openProjectDetail('couverture-vasseur')">
-                    <div class="strip-thumb-wrap">
-                      <img src="couvreur-vasseur.png" alt="Couverture Vasseur" loading="lazy">
-                    </div>
-                    <h3 class="strip-card-title">COUVERTURE VASSEUR</h3>
-                    <p class="strip-card-desc" data-i18n="home.p3desc">Site d'artisan couvreur optimisé pour la conversion et la demande de devis en ligne.</p>
-                    <div class="strip-card-techs">
-                      <span class="tech-tag-mini">Next.js</span>
-                      <span class="tech-tag-mini">Tailwind CSS</span>
-                      <span class="tech-tag-mini">UX</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
+            <div class="home-see-work">
+              <button type="button" class="home-see-work-btn" data-tab="projects">See work</button>
             </div>
           </div>
         </div>
@@ -210,392 +189,117 @@
 
 
       <!-- ------------------------------------------------------------------
-           2. À PROPOS — FICHE DE PROFIL D'ENQUÊTEUR
+           2. ABOUT — MINIMALIST EDITORIAL PROFILE
            ------------------------------------------------------------------ -->
       <section class="tab-view" id="view-about" aria-labelledby="about-heading">
-        <div class="profile-sheet">
-          
-          <div class="profile-header-row">
-            <div class="profile-title-block">
-              <span class="profile-doc-id" data-i18n="about.docId">DOSSIER PERSONNEL // N° 437</span>
-              <h1 id="about-heading" data-i18n="about.title">Fiche de profil</h1>
-              <p class="profile-headline" data-i18n="about.headline">
-                Ibrahim Boré — Développeur fullstack junior basé à Bamako, Mali. J'aime transformer des idées concrètes en applications simples, utiles et bien pensées.
-              </p>
+        <div class="about-bg-layer" aria-hidden="true">
+          <div class="about-bg-image"></div>
+          <div class="about-bg-overlay"></div>
+        </div>
+
+        <header class="work-topbar about-topbar">
+          <button type="button" class="work-back-btn about-back-btn" data-tab="hello" aria-label="Back to Home">
+            <span aria-hidden="true">←</span>
+            <span>Home</span>
+          </button>
+        </header>
+
+        <div class="about-container">
+          <header class="about-header">
+            <img src="avatar-home.jpg" alt="Ibrahim Boré" class="about-avatar" width="56" height="56">
+            <div class="about-header-text">
+              <h1 class="about-name" id="about-heading">Ibrahim Boré</h1>
+              <p class="about-meta">Full-Stack Developer · Bamako, Mali · Open to opportunities</p>
             </div>
-            <div class="stamp-passionate" data-i18n="about.stamp">
-              PASSIONNÉ<br>PAR LE WEB
-            </div>
-          </div>
+          </header>
 
-          <div class="profile-content-grid">
-            
-            <!-- Colonne gauche : Photo et signalement administratif -->
-            <div class="profile-left-col">
-              <div class="polaroid-frame">
-                <div class="paperclip" aria-hidden="true"></div>
-                <img src="avatar-skills.png" alt="Ibrahim Boré au travail" class="polaroid-img" width="280" height="240">
-                <p class="polaroid-caption" data-i18n="about.polaroidCaption">Toujours curieux :)</p>
-              </div>
+          <p class="about-bio">
+            Self-taught software developer based in Bamako, Mali. I enjoy turning real-world needs into simple, useful, and thoughtfully engineered web and mobile applications—from frontend interfaces to APIs and databases.
+          </p>
 
-              <div class="meta-record-box">
-                <div class="meta-record-title" data-i18n="about.recordTitle">SIGNALEMENT TECHNIQUE</div>
-                
-                <div class="meta-row">
-                  <span class="meta-label" data-i18n="about.labelRole">RÔLE :</span>
-                  <span class="meta-value" data-i18n="about.valRole">Développeur Full-Stack Junior</span>
+          <section class="about-section" aria-labelledby="about-journey-heading">
+            <h2 class="about-section-label" id="about-journey-heading">Journey</h2>
+            <ul class="about-timeline">
+              <li class="about-timeline-item">
+                <span class="about-timeline-date">2023 – 2024</span>
+                <div class="about-timeline-body">
+                  <h3 class="about-timeline-title">Web Foundations</h3>
+                  <p class="about-timeline-desc">Rigorous learning of HTML5, CSS3, JavaScript ES6+, and first standalone projects without frameworks.</p>
                 </div>
-                <div class="meta-row">
-                  <span class="meta-label" data-i18n="about.labelLocation">LOCALISATION :</span>
-                  <span class="meta-value" data-i18n="about.valLocation">Bamako, Mali · Remote</span>
+              </li>
+              <li class="about-timeline-item">
+                <span class="about-timeline-date">2024 – 2025</span>
+                <div class="about-timeline-body">
+                  <h3 class="about-timeline-title">Full-Stack &amp; Production Projects</h3>
+                  <p class="about-timeline-desc">Building complete applications with React, Next.js, React Native, Node.js, PHP, and REST APIs.</p>
                 </div>
-                <div class="meta-row">
-                  <span class="meta-label" data-i18n="about.labelStatus">DISPONIBILITÉ :</span>
-                  <span class="meta-value" data-i18n="about.valStatus">Ouvert aux opportunités</span>
+              </li>
+              <li class="about-timeline-item">
+                <span class="about-timeline-date">2025 →</span>
+                <div class="about-timeline-body">
+                  <h3 class="about-timeline-title">Next Step: Collaborating on Product</h3>
+                  <p class="about-timeline-desc">Contributing to meaningful products alongside experienced engineers and growing every day.</p>
                 </div>
-                <div class="meta-row">
-                  <span class="meta-label" data-i18n="about.labelTraining">FORMATION :</span>
-                  <span class="meta-value" data-i18n="about.valTraining">Autodidacte &amp; Réalisations concrètes</span>
-                </div>
-              </div>
-            </div>
+              </li>
+            </ul>
+          </section>
 
-            <!-- Colonne droite : Chronologie, motivations et focus actuel -->
-            <div class="profile-right-col">
-              
-              <!-- Mon parcours -->
-              <div class="profile-section-block">
-                <h2 class="profile-section-title" data-i18n="about.secJourney">MON PARCOURS</h2>
-                <div class="timeline-list">
-                  <div class="timeline-item">
-                    <span class="timeline-date">2023 – 2024</span>
-                    <h3 class="timeline-heading" data-i18n="about.step1Title">Formation &amp; bases du web</h3>
-                    <p class="timeline-desc" data-i18n="about.step1Desc">
-                      Apprentissage rigoureux du développement web : HTML5, CSS3, JavaScript ES6+ et premiers projets personnels sans framework.
-                    </p>
-                  </div>
-                  <div class="timeline-item">
-                    <span class="timeline-date">2024 – 2025</span>
-                    <h3 class="timeline-heading" data-i18n="about.step2Title">Premiers projets complets &amp; fullstack</h3>
-                    <p class="timeline-desc" data-i18n="about.step2Desc">
-                      Développement d'applications complètes : front-end réactif (React, Next.js), logique back-end (Node.js, PHP, API REST) et bases de données.
-                    </p>
-                  </div>
-                  <div class="timeline-item current">
-                    <span class="timeline-date">2025 →</span>
-                    <h3 class="timeline-heading" data-i18n="about.step3Title">Prochaine étape : intégrer une équipe</h3>
-                    <p class="timeline-desc" data-i18n="about.step3Desc">
-                      Mettre mes compétences au service d'un produit utile, collaborer avec des développeurs expérimentés et continuer à progresser au quotidien.
-                    </p>
-                  </div>
-                </div>
-              </div>
+          <section class="about-section" aria-labelledby="about-focus-heading">
+            <h2 class="about-section-label" id="about-focus-heading">Currently</h2>
+            <ul class="about-list">
+              <li>Building and refining personal products and client websites.</li>
+              <li>Deepening backend architecture skills with Node.js, Express, REST APIs, and databases.</li>
+              <li>Strengthening TypeScript, testing, and software architecture fundamentals.</li>
+              <li>Open to internships, apprenticeships, or junior developer roles.</li>
+            </ul>
+          </section>
 
-              <!-- Ce qui me motive -->
-              <div class="profile-section-block">
-                <h2 class="profile-section-title" data-i18n="about.secMotivation">CE QUI ME MOTIVE</h2>
-                <div class="motivations-grid">
-                  <div class="motivation-card">
-                    <div class="motivation-card-icon">💡</div>
-                    <h3 class="motivation-card-title" data-i18n="about.mot1Title">Créer des solutions utiles</h3>
-                    <p class="motivation-card-desc" data-i18n="about.mot1Desc">Transformer des besoins réels en outils simples et efficaces qui simplifient le quotidien.</p>
-                  </div>
-                  <div class="motivation-card">
-                    <div class="motivation-card-icon">📈</div>
-                    <h3 class="motivation-card-title" data-i18n="about.mot2Title">Apprendre &amp; évoluer</h3>
-                    <p class="motivation-card-desc" data-i18n="about.mot2Desc">Comprendre en profondeur les technologies, debugger méthodiquement et améliorer chaque itération.</p>
-                  </div>
-                  <div class="motivation-card">
-                    <div class="motivation-card-icon">🤝</div>
-                    <h3 class="motivation-card-title" data-i18n="about.mot3Title">Travailler en équipe</h3>
-                    <p class="motivation-card-desc" data-i18n="about.mot3Desc">Échanger, partager les connaissances et concevoir du code propre et maintenable à plusieurs.</p>
-                  </div>
-                </div>
-              </div>
+          <section class="about-section" aria-labelledby="about-stack-heading">
+            <h2 class="about-section-label" id="about-stack-heading">Tools &amp; Stack</h2>
+            <ul class="about-pills">
+              <li class="about-pill">HTML5</li>
+              <li class="about-pill">CSS3</li>
+              <li class="about-pill">JavaScript</li>
+              <li class="about-pill">TypeScript</li>
+              <li class="about-pill">React</li>
+              <li class="about-pill">Next.js</li>
+              <li class="about-pill">React Native</li>
+              <li class="about-pill">Node.js</li>
+              <li class="about-pill">PHP</li>
+              <li class="about-pill">REST APIs</li>
+              <li class="about-pill">Git &amp; GitHub</li>
+            </ul>
+          </section>
 
-              <!-- En ce moment -->
-              <div class="profile-section-block">
-                <h2 class="profile-section-title" data-i18n="about.secFocus">EN CE MOMENT</h2>
-                <div class="checklist-grid">
-                  <div class="checklist-item">
-                    <span class="check-icon">✓</span>
-                    <span data-i18n="about.chk1">Je développe et perfectionne de nouveaux projets personnels pour consolider mon portfolio.</span>
-                  </div>
-                  <div class="checklist-item">
-                    <span class="check-icon">✓</span>
-                    <span data-i18n="about.chk2">J'approfondis mes compétences back-end (Node.js, Express, architecture REST et bases de données).</span>
-                  </div>
-                  <div class="checklist-item">
-                    <span class="check-icon">✓</span>
-                    <span data-i18n="about.chk3">Je renforce ma maîtrise de TypeScript, des tests unitaires et de l'architecture logicielle.</span>
-                  </div>
-                  <div class="checklist-item">
-                    <span class="check-icon">✓</span>
-                    <span data-i18n="about.chk4">Je recherche activement une opportunité de stage, d'alternance ou un premier poste de développeur.</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="profile-actions-row">
-                <button type="button" class="btn-stamp-primary" onclick="switchTab('projects')">
-                  <span data-i18n="about.btnViewProjects">Consulter le tableau d'enquête des projets</span>
-                  <span>→</span>
-                </button>
-              </div>
-
-            </div>
-
-          </div>
-
+          <footer class="about-footer">
+            <button type="button" class="about-footer-btn" data-tab="hello">← Home</button>
+            <button type="button" class="about-footer-btn" data-tab="projects">Work →</button>
+          </footer>
         </div>
       </section>
 
 
       <!-- ------------------------------------------------------------------
-           3. PROJETS — LE GRAND TABLEAU D'ENQUÊTE EN LIÈGE
+           3. WORK — EDITORIAL PROJECT GALLERY
            ------------------------------------------------------------------ -->
       <section class="tab-view" id="view-projects" aria-labelledby="projects-heading">
-        <div class="corkboard-frame" id="corkboardFrame">
-          
-          <!-- Calque SVG des fils rouges d'enquête connectés aux punaises -->
-          <svg class="yarn-svg-layer" id="yarnSvgLayer" aria-hidden="true"></svg>
+        <header class="work-topbar">
+          <button type="button" class="work-back-btn" data-tab="hello" aria-label="Back to Home">
+            <span aria-hidden="true">←</span>
+            <span>Home</span>
+          </button>
+          <h1 class="sr-only" id="projects-heading">Work</h1>
+        </header>
 
-          <!-- Index central punaisé au sommet du tableau -->
-          <div class="cork-center-index" id="corkCenterIndex">
-            <div class="pushpin" id="pin-index" aria-hidden="true"></div>
-            <h1 class="index-title" id="projects-heading" data-i18n="projects.indexTitle">INDEX DES PROJETS</h1>
-            <p class="index-subtitle" data-i18n="projects.indexSub">Des idées qui prennent vie en production.</p>
-            
-            <div class="index-flow-diagram" aria-label="Cycle technique de développement">
-              <div class="flow-step-box">
-                <span class="flow-step-icon">💻</span>
-                <span class="flow-step-label">Interface</span>
-              </div>
-              <span class="flow-arrow" aria-hidden="true">→</span>
-              <div class="flow-step-box">
-                <span class="flow-step-icon">⚙️</span>
-                <span class="flow-step-label">API</span>
-              </div>
-              <span class="flow-arrow" aria-hidden="true">→</span>
-              <div class="flow-step-box">
-                <span class="flow-step-icon">🗄️</span>
-                <span class="flow-step-label">Base de données</span>
-              </div>
-            </div>
+        <div class="work-gallery" id="workGallery" aria-label="Project archive"></div>
 
-            <p class="index-prompt-hint" data-i18n="projects.indexHint">
-              Choisissez un dossier ci-dessous pour ouvrir les détails de l'enquête.
-            </p>
-          </div>
-
-          <!-- Notes décoratives punaisées -->
-          <div class="cork-sticky-note sticky-top-right">
-            <span data-i18n="projects.stickySelected">✓ 7 dossiers archivés<br>✓ Code réel &amp; démos</span>
-          </div>
-
-          <div class="cork-sticky-note sticky-bottom-left">
-            <span data-i18n="projects.stickyQuote">« Le code relie les idées à la réalité. »</span>
-          </div>
-
-          <!-- Grille des dossiers de projets punaisés -->
-          <div class="investigation-grid" id="investigationGrid">
-            
-            <!-- DOSSIER 1 : SUSHIMEBKO -->
-            <article class="project-case-file" id="case-sushimebko" onclick="openProjectDetail('sushimebko')" role="button" tabindex="0">
-              <div class="pushpin case-pin" id="pin-sushimebko" aria-hidden="true"></div>
-              <div class="case-file-header">
-                <span class="case-id-tag">DOSSIER N° 01</span>
-                <h2 class="case-title">SUSHIMEBKO</h2>
-                <span class="case-subtitle" data-i18n="projects.p1sub">Site vitrine de restaurant</span>
-              </div>
-
-              <div class="case-preview-frame">
-                <img src="Sushitimebko.png" alt="Aperçu Sushimebko" loading="lazy">
-              </div>
-
-              <p class="case-desc" data-i18n="projects.p1desc">
-                Site vitrine responsive mettant l'accent sur la marque, la présentation claire des menus et le storytelling visuel.
-              </p>
-
-              <div class="case-tech-tags">
-                <span class="case-tech-badge">React.js</span>
-                <span class="case-tech-badge">JavaScript</span>
-                <span class="case-tech-badge">CSS Responsive</span>
-              </div>
-
-              <div class="case-action-row">
-                <button type="button" class="btn-open-case" aria-label="Ouvrir le dossier Sushimebko">
-                  <span data-i18n="projects.btnOpen">Ouvrir le dossier</span>
-                  <span>→</span>
-                </button>
-                <span class="case-status-indicator" data-i18n="projects.statusProduction">[En production]</span>
-              </div>
-            </article>
-
-            <!-- DOSSIER 2 : BIOARCHI MALI -->
-            <article class="project-case-file" id="case-bioarchi" onclick="openProjectDetail('bioarchi')" role="button" tabindex="0">
-              <div class="pushpin case-pin" id="pin-bioarchi" aria-hidden="true"></div>
-              <div class="case-file-header">
-                <span class="case-id-tag">DOSSIER N° 02</span>
-                <h2 class="case-title">BIOARCHI MALI</h2>
-                <span class="case-subtitle" data-i18n="projects.p2sub">Studio d'architecture</span>
-              </div>
-
-              <div class="case-preview-frame">
-                <img src="bioarchi.png" alt="Aperçu BioArchi Mali" loading="lazy">
-              </div>
-
-              <p class="case-desc" data-i18n="projects.p2desc">
-                Site vitrine sobre mettant en valeur le portfolio de réalisations d'un cabinet d'architecture malien.
-              </p>
-
-              <div class="case-tech-tags">
-                <span class="case-tech-badge">HTML5</span>
-                <span class="case-tech-badge">CSS3</span>
-                <span class="case-tech-badge">JavaScript</span>
-                <span class="case-tech-badge">Visual Storytelling</span>
-              </div>
-
-              <div class="case-action-row">
-                <button type="button" class="btn-open-case" aria-label="Ouvrir le dossier BioArchi Mali">
-                  <span data-i18n="projects.btnOpen">Ouvrir le dossier</span>
-                  <span>→</span>
-                </button>
-                <span class="case-status-indicator" data-i18n="projects.statusProduction">[En production]</span>
-              </div>
-            </article>
-
-            <!-- DOSSIER 3 : COUVERTURE VASSEUR -->
-            <article class="project-case-file" id="case-couverture-vasseur" onclick="openProjectDetail('couverture-vasseur')" role="button" tabindex="0">
-              <div class="pushpin case-pin" id="pin-couverture-vasseur" aria-hidden="true"></div>
-              <div class="case-file-header">
-                <span class="case-id-tag">DOSSIER N° 03</span>
-                <h2 class="case-title">COUVERTURE VASSEUR</h2>
-                <span class="case-subtitle" data-i18n="projects.p3sub">Artisan couvreur local</span>
-              </div>
-
-              <div class="case-preview-frame">
-                <img src="couvreur-vasseur.png" alt="Aperçu Couverture Vasseur" loading="lazy">
-              </div>
-
-              <p class="case-desc" data-i18n="projects.p3desc">
-                Site orienté conversion et devis en ligne, conçu pour valoriser les prestations locales et le savoir-faire artisanal.
-              </p>
-
-              <div class="case-tech-tags">
-                <span class="case-tech-badge">Next.js</span>
-                <span class="case-tech-badge">Tailwind CSS</span>
-                <span class="case-tech-badge">UX Conversion</span>
-              </div>
-
-              <div class="case-action-row">
-                <button type="button" class="btn-open-case" aria-label="Ouvrir le dossier Couverture Vasseur">
-                  <span data-i18n="projects.btnOpen">Ouvrir le dossier</span>
-                  <span>→</span>
-                </button>
-                <span class="case-status-indicator" data-i18n="projects.statusProduction">[En production]</span>
-              </div>
-            </article>
-
-            <!-- DOSSIER 4 : KALANSO -->
-            <article class="project-case-file" id="case-kalanso" onclick="openProjectDetail('kalanso')" role="button" tabindex="0">
-              <div class="pushpin case-pin" id="pin-kalanso" aria-hidden="true"></div>
-              <div class="case-file-header">
-                <span class="case-id-tag">DOSSIER N° 04</span>
-                <h2 class="case-title">KALANSO</h2>
-                <span class="case-subtitle" data-i18n="projects.p4sub">Application mobile Baccalauréat</span>
-              </div>
-
-              <div class="case-preview-frame">
-                <img src="Projet4.jpg" alt="Aperçu Kalanso" loading="lazy">
-              </div>
-
-              <p class="case-desc" data-i18n="projects.p4desc">
-                Application mobile de révision pour lycéens avec flux d'exercices, ergonomie intuitive et logique backend en PHP.
-              </p>
-
-              <div class="case-tech-tags">
-                <span class="case-tech-badge">React Native</span>
-                <span class="case-tech-badge">PHP</span>
-                <span class="case-tech-badge">Mobile UX</span>
-              </div>
-
-              <div class="case-action-row">
-                <button type="button" class="btn-open-case" aria-label="Ouvrir le dossier Kalanso">
-                  <span data-i18n="projects.btnOpen">Ouvrir le dossier</span>
-                  <span>→</span>
-                </button>
-                <span class="case-status-indicator" data-i18n="projects.statusPlayStore">[Play Store]</span>
-              </div>
-            </article>
-
-            <!-- DOSSIER 5 : PREPABAC-QUIZZ -->
-            <article class="project-case-file" id="case-prepabac" onclick="openProjectDetail('prepabac')" role="button" tabindex="0">
-              <div class="pushpin case-pin" id="pin-prepabac" aria-hidden="true"></div>
-              <div class="case-file-header">
-                <span class="case-id-tag">DOSSIER N° 05</span>
-                <h2 class="case-title">PREPABAC-QUIZZ</h2>
-                <span class="case-subtitle" data-i18n="projects.p5sub">Plateforme de quiz interactive</span>
-              </div>
-
-              <div class="case-preview-frame">
-                <img src="Projet3.png" alt="Aperçu PrepaBac Quizz" loading="lazy">
-              </div>
-
-              <p class="case-desc" data-i18n="projects.p5desc">
-                Plateforme d'entraînement aux examens avec calcul des scores en direct, statistiques et explications pédagogiques détaillées.
-              </p>
-
-              <div class="case-tech-tags">
-                <span class="case-tech-badge">HTML5</span>
-                <span class="case-tech-badge">CSS3</span>
-                <span class="case-tech-badge">JavaScript ES6</span>
-              </div>
-
-              <div class="case-action-row">
-                <button type="button" class="btn-open-case" aria-label="Ouvrir le dossier PrepaBac Quizz">
-                  <span data-i18n="projects.btnOpen">Ouvrir le dossier</span>
-                  <span>→</span>
-                </button>
-                <span class="case-status-indicator" data-i18n="projects.statusOpenSource">[Open Source]</span>
-              </div>
-            </article>
-
-            <!-- DOSSIER 6 : LIRE POUR EXISTER -->
-            <article class="project-case-file" id="case-lire" onclick="openProjectDetail('lire')" role="button" tabindex="0">
-              <div class="pushpin case-pin" id="pin-lire" aria-hidden="true"></div>
-              <div class="case-file-header">
-                <span class="case-id-tag">DOSSIER N° 06</span>
-                <h2 class="case-title">LIRE POUR EXISTER</h2>
-                <span class="case-subtitle" data-i18n="projects.p6sub">Association littéraire</span>
-              </div>
-
-              <div class="case-preview-frame">
-                <img src="Projet2.png" alt="Aperçu Lire pour exister" loading="lazy">
-              </div>
-
-              <p class="case-desc" data-i18n="projects.p6desc">
-                Site vitrine éditorial mettant l'accent sur la typographie, la lisibilité et des animations d'interface soignées.
-              </p>
-
-              <div class="case-tech-tags">
-                <span class="case-tech-badge">HTML5</span>
-                <span class="case-tech-badge">CSS3</span>
-                <span class="case-tech-badge">Animations UI</span>
-              </div>
-
-              <div class="case-action-row">
-                <button type="button" class="btn-open-case" aria-label="Ouvrir le dossier Lire pour exister">
-                  <span data-i18n="projects.btnOpen">Ouvrir le dossier</span>
-                  <span>→</span>
-                </button>
-                <span class="case-status-indicator" data-i18n="projects.statusOpenSource">[Open Source]</span>
-              </div>
-            </article>
-
-          </div>
-
-        </div>
+        <footer class="work-footer">
+          <p class="work-footer-note" id="workFooterNote">the best is yet to come <span class="work-footer-dots">...</span></p>
+          <button type="button" class="work-footer-home-btn" data-tab="hello" aria-label="Back to Home">
+            <span aria-hidden="true">←</span>
+            <span>Home</span>
+          </button>
+        </footer>
       </section>
 
 
@@ -605,6 +309,10 @@
       <section class="tab-view" id="view-skills" aria-labelledby="skills-heading">
         <div class="skills-folder">
           <div class="skills-sheet">
+            <div class="binder-punches" aria-hidden="true">
+              <span class="binder-hole"></span>
+              <span class="binder-hole"></span>
+            </div>
             
             <div class="skills-header">
               <h1 id="skills-heading" data-i18n="skills.title">Boîte à outils &amp; Inventaire technique</h1>
@@ -917,7 +625,8 @@
     </div>
   </div>
 
-  <script src="translations.js"></script>
-  <script src="app.js"></script>
+  <script src="translations.js?v=5"></script>
+  <script src="projects-manifest.js"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
