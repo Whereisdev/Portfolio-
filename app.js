@@ -31,7 +31,7 @@ const ProjectsData = {
     learnedFr: "Structuration d'un projet frontend de la maquette au détail, travail rigoureux sur les intentions graphiques et architecture CSS réutilisable.",
     learnedEn: "Structuring frontend applications from layout intent to final details and building resilient responsive CSS.",
     techs: ["React.js", "JavaScript ES6", "HTML5", "CSS3", "UI/UX", "Mobile First"],
-    demoUrl: "https://sushimebko.vercel.app",
+    demoUrl: "https://sushitimebko.vercel.app/",
     codeUrl: null
   },
   bioarchi: {
@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initWorkFooterReveal();
   initThemeToggle();
   handleHashNavigation();
-  
+
   // Premier calcul des fils rouges
   setTimeout(() => {
     updateYarnLines();
@@ -439,7 +439,7 @@ async function initWorkGallery() {
         entries.forEach((entry) => {
           const video = entry.target;
           if (entry.isIntersecting) {
-            video.play().catch(() => {});
+            video.play().catch(() => { });
           } else {
             video.pause();
           }
@@ -522,7 +522,7 @@ function initThemeToggle() {
     if (stored === 'light' || stored === 'dark') {
       savedTheme = stored;
     }
-  } catch (e) {}
+  } catch (e) { }
 
   applyTheme(savedTheme);
 
@@ -532,7 +532,7 @@ function initThemeToggle() {
       applyTheme(nextTheme);
       try {
         localStorage.setItem('preferredTheme', nextTheme);
-      } catch (e) {}
+      } catch (e) { }
     });
   });
 }
@@ -607,7 +607,7 @@ function initHomeQuoteVideo() {
     video.play().catch(() => {
       // Browser autoplay policy blocks unmuted playback before first click/key gesture
       video.muted = true;
-      video.play().catch(() => {});
+      video.play().catch(() => { });
     });
 
     dimTimer = setTimeout(() => {
@@ -627,7 +627,7 @@ function initHomeQuoteVideo() {
   quote.addEventListener('click', () => {
     video.muted = false;
     if (video.paused) {
-      video.play().catch(() => {});
+      video.play().catch(() => { });
     }
   });
 }
@@ -748,7 +748,7 @@ function switchTab(tabName) {
 function handleHashNavigation() {
   const rawHash = window.location.hash.replace('#', '').toLowerCase();
   const validTabs = ['hello', 'about', 'projects', 'skills', 'contact'];
-  
+
   // Correspondances d'ancres alternatives
   const aliasMap = {
     'accueil': 'hello',
@@ -795,7 +795,7 @@ function initDeskLamp() {
     // Calcul de l'écart relatif (amplitude douce et limitée pour rester réaliste)
     const normalizedX = (e.clientX / window.innerWidth) - 0.5;
     const normalizedY = (e.clientY / window.innerHeight) - 0.5;
-    
+
     // Déplacement de max +/- 12% autour du cœur de la lampe
     targetX = 50 + normalizedX * 16;
     targetY = 22 + normalizedY * 12;
@@ -1228,7 +1228,7 @@ function setLanguage(lang, savePreference = true) {
   if (savePreference) {
     try {
       localStorage.setItem('preferredLanguage', lang);
-    } catch (e) {}
+    } catch (e) { }
   }
 
   if (savePreference) {
