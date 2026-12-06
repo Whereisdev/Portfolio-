@@ -363,10 +363,12 @@ async function initWorkGallery() {
 
     const creatorAvatar = document.createElement('img');
     creatorAvatar.className = 'work-creator-avatar';
-    creatorAvatar.src = 'avatar-home.jpg';
+    creatorAvatar.src = 'avatar-home.webp';
     creatorAvatar.alt = creatorName;
     creatorAvatar.width = 20;
     creatorAvatar.height = 20;
+    creatorAvatar.loading = 'lazy';
+    creatorAvatar.decoding = 'async';
 
     const creatorTooltip = document.createElement('span');
     creatorTooltip.className = 'work-creator-name';
@@ -677,6 +679,11 @@ function switchTab(tabName) {
     const homeVideo = document.getElementById('homeBgVideo');
     if (homeVideo) homeVideo.pause();
   }
+  if (tabName === 'skills' || tabName === 'contact') {
+    if (typeof window.__resumeDustLoop === 'function') {
+      window.__resumeDustLoop();
+    }
+  }
 
   // Mise à jour des boutons d'onglets
   const tabButtons = document.querySelectorAll('.tab-btn');
@@ -762,7 +769,13 @@ function initDeskLamp() {
   let currentY = 20;
   let ticking = false;
 
+  const isMinimalView = () =>
+    document.body.classList.contains('is-home') ||
+    document.body.classList.contains('is-work') ||
+    document.body.classList.contains('is-about');
+
   window.addEventListener('mousemove', (e) => {
+    if (isMinimalView()) return;
     // Calcul de l'écart relatif (amplitude douce et limitée pour rester réaliste)
     const normalizedX = (e.clientX / window.innerWidth) - 0.5;
     const normalizedY = (e.clientY / window.innerHeight) - 0.5;
@@ -861,12 +874,16 @@ function initDustParticles() {
     particles.push(new DustParticle());
   }
 
-  let animationFrameId;
+  let animationFrameId = null;
+
+  const isMinimalView = () =>
+    document.body.classList.contains('is-home') ||
+    document.body.classList.contains('is-work') ||
+    document.body.classList.contains('is-about');
 
   function renderLoop() {
-    // Si l'onglet est masqué, arrêter l'animation pour économiser les ressources
-    if (document.hidden) {
-      animationFrameId = requestAnimationFrame(renderLoop);
+    if (document.hidden || isMinimalView()) {
+      animationFrameId = null;
       return;
     }
 
@@ -880,7 +897,15 @@ function initDustParticles() {
     animationFrameId = requestAnimationFrame(renderLoop);
   }
 
-  renderLoop();
+  window.__resumeDustLoop = () => {
+    if (!animationFrameId && !document.hidden && !isMinimalView()) {
+      renderLoop();
+    }
+  };
+
+  if (!isMinimalView()) {
+    renderLoop();
+  }
 }
 
 /* ==========================================================================
@@ -1190,13 +1215,15 @@ function setLanguage(lang, savePreference = true) {
     } catch (e) {}
   }
 
-  document.documentElement.setAttribute('lang', lang);
+  if (savePreference) {
+    document.documentElement.setAttribute('lang', lang);
+  }
 
   const t = translations[lang];
   if (!t) return;
 
-  // Mise à jour balises SEO
-  if (t.meta) {
+  // Mise à jour balises SEO uniquement lors d'un changement explicite de langue
+  if (savePreference && t.meta) {
     if (t.meta.title) document.title = t.meta.title;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc && t.meta.description) metaDesc.setAttribute('content', t.meta.description);

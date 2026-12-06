@@ -30,8 +30,10 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Generate projects media manifest
-        run: node scripts/generate-projects-manifest.mjs
+      - name: Generate projects media manifest & minified CSS
+        run: |
+          node scripts/generate-projects-manifest.mjs
+          node scripts/minify-css.mjs
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

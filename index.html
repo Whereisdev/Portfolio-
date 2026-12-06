@@ -1,22 +1,108 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ibrahim Boré — Développeur fullstack junior. Je conçois des expériences web utiles et complètes, du front-end au back-end.">
-  <meta property="og:title" content="Ibrahim Boré — Portfolio Développeur Full-Stack Junior">
-  <meta property="og:description" content="Ibrahim Boré — Développeur fullstack junior. Je conçois des expériences web utiles et complètes, du front-end au back-end.">
+  <title>Ibrahim Boré — Software Developer | Portfolio</title>
+  <meta name="description" content="Ibrahim Boré is a software developer based in Bamako, Mali, building web and mobile applications, digital products, and interactive interfaces.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://portfolio-.io/">
+
+  <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
-  <title>Ibrahim Boré — Développeur Full-Stack Junior | Portfolio</title>
+  <meta property="og:url" content="https://portfolio-.io/">
+  <meta property="og:site_name" content="Ibrahim Boré">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Ibrahim Boré — Software Developer | Portfolio">
+  <meta property="og:description" content="Software developer based in Bamako, Mali. Building thoughtful web and mobile applications, digital products, and interactive interfaces.">
+  <meta property="og:image" content="https://portfolio-.io/favicon.png">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ibrahim Boré — Software Developer | Portfolio">
+  <meta name="twitter:description" content="Software developer based in Bamako, Mali. Building thoughtful web and mobile applications.">
+  <meta name="twitter:image" content="https://portfolio-.io/favicon.png">
+
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
-  
-  <!-- Polices Google : IBM Plex Mono (machine à écrire/étiquettes), Source Sans 3 (lecture claire), Caveat (notes manuscrites) -->
+
+  <!-- Critical asset & font preconnect -->
+  <link rel="preload" as="image" href="avatar-home.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="style.min.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://portfolio-.io/#website",
+        "url": "https://portfolio-.io/",
+        "name": "Ibrahim Boré — Portfolio",
+        "description": "Personal portfolio of Ibrahim Boré, software developer based in Bamako, Mali."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://portfolio-.io/#person",
+        "name": "Ibrahim Boré",
+        "jobTitle": "Software Developer",
+        "url": "https://portfolio-.io/",
+        "email": "mailto:ibore21@gmail.com",
+        "image": "https://portfolio-.io/avatar-home.webp",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bamako",
+          "addressCountry": "ML"
+        },
+        "sameAs": [
+          "https://github.com/Whereisdev",
+          "https://www.linkedin.com/in/ibrahim-bore-3867b8328"
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Selected Work",
+        "itemListElement": [
+          {
+            "@type": "CreativeWork",
+            "position": 1,
+            "name": "Bio Archi",
+            "url": "https://bioarchi-mali.com",
+            "creator": { "@id": "https://portfolio-.io/#person" }
+          },
+          {
+            "@type": "CreativeWork",
+            "position": 2,
+            "name": "SushiTime",
+            "url": "https://sushimebko.vercel.app",
+            "creator": { "@id": "https://portfolio-.io/#person" }
+          },
+          {
+            "@type": "CreativeWork",
+            "position": 3,
+            "name": "Couverture Vasseur",
+            "url": "https://couvreur-vasseur-xi.vercel.app",
+            "creator": { "@id": "https://portfolio-.io/#person" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 4,
+            "name": "Kalanso",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Android",
+            "url": "https://play.google.com/store/apps/details?id=com.paken.Ok&pli=1",
+            "creator": { "@id": "https://portfolio-.io/#person" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="is-home">
 
@@ -87,7 +173,7 @@
       <section class="tab-view active" id="view-hello" aria-labelledby="home-heading">
         <!-- Dedicated full-viewport background layer for video -->
         <div class="home-video-layer" aria-hidden="true">
-          <video class="home-bg-video" id="homeBgVideo" src="Apple-Town-Hall-Meeting_jvgchs_tel5bs.mp4" loop playsinline preload="metadata"></video>
+          <video class="home-bg-video" id="homeBgVideo" src="Apple-Town-Hall-Meeting_jvgchs_tel5bs.mp4" loop playsinline preload="none"></video>
           <div class="home-video-overlay"></div>
         </div>
 
@@ -131,7 +217,7 @@
             <!-- A. Identity -->
             <header class="home-identity">
               <button type="button" class="home-avatar-wrap" id="themeToggleBtn" aria-label="Switch to light theme" title="Toggle theme">
-                <img src="avatar-home.jpg" alt="Ibrahim Boré" class="home-avatar" width="52" height="52">
+                <img src="avatar-home.webp" alt="Ibrahim Boré" class="home-avatar" width="52" height="52" fetchpriority="high" decoding="sync">
               </button>
               <h1 class="home-intro" id="home-heading">
                 <span class="home-intro-name">Hi, I'm Ibrahim Boré.</span>
@@ -206,7 +292,7 @@
 
         <div class="about-container">
           <header class="about-header">
-            <img src="avatar-home.jpg" alt="Ibrahim Boré" class="about-avatar" width="56" height="56">
+            <img src="avatar-home.webp" alt="Ibrahim Boré" class="about-avatar" width="56" height="56" loading="lazy" decoding="async">
             <div class="about-header-text">
               <h1 class="about-name" id="about-heading">Ibrahim Boré</h1>
               <p class="about-meta">Full-Stack Developer · Bamako, Mali · Open to opportunities</p>
@@ -518,7 +604,7 @@
 
               <div class="polaroid-frame">
                 <div class="paperclip" aria-hidden="true"></div>
-                <img src="avatar-contact.png" alt="Ibrahim Boré" class="polaroid-img" width="280" height="220">
+                <img src="avatar1.png" alt="Ibrahim Boré" class="polaroid-img" width="280" height="220" loading="lazy" decoding="async">
                 <p class="polaroid-caption" data-i18n="contact.polaroidCaption">Construire des projets réels</p>
               </div>
             </aside>
@@ -625,8 +711,8 @@
     </div>
   </div>
 
-  <script src="translations.js?v=5"></script>
-  <script src="projects-manifest.js"></script>
-  <script src="app.js?v=5"></script>
+  <script src="translations.js?v=5" defer></script>
+  <script src="projects-manifest.js" defer></script>
+  <script src="app.js?v=6" defer></script>
 </body>
 </html>

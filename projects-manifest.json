@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T12:06:33.627Z",
+  "generatedAt": "2026-12-06T16:03:31.669Z",
   "projects": {
     "bio-archi": {
       "folder": "bio-archi",
@@ -9,7 +9,7 @@
           "order": 1,
           "type": "image",
           "section": "Homepage",
-          "src": "projects/bio-archi/01-homepage.png"
+          "src": "projects/bio-archi/01-homepage.webp"
         }
       ]
     },
@@ -21,7 +21,7 @@
           "order": 1,
           "type": "image",
           "section": "Landing Page",
-          "src": "projects/couverture-vasseur/01-landing-page.png"
+          "src": "projects/couverture-vasseur/01-landing-page.webp"
         }
       ]
     },
@@ -33,7 +33,7 @@
           "order": 1,
           "type": "image",
           "section": "Mobile App",
-          "src": "projects/kalanso/01-mobile-app.jpg"
+          "src": "projects/kalanso/01-mobile-app.webp"
         }
       ]
     },
@@ -45,7 +45,7 @@
           "order": 1,
           "type": "image",
           "section": "Landing Page",
-          "src": "projects/lire-pour-exister/01-landing-page.png"
+          "src": "projects/lire-pour-exister/01-landing-page.webp"
         }
       ]
     },
@@ -57,7 +57,7 @@
           "order": 1,
           "type": "image",
           "section": "Quiz Interface",
-          "src": "projects/prepabac-quizz/01-quiz-interface.png"
+          "src": "projects/prepabac-quizz/01-quiz-interface.webp"
         }
       ]
     },
@@ -69,7 +69,7 @@
           "order": 1,
           "type": "image",
           "section": "Landing Page",
-          "src": "projects/sushitime/01-landing-page.png"
+          "src": "projects/sushitime/01-landing-page.webp"
         }
       ]
     }
