@@ -2504,7 +2504,7 @@ body.is-quote-video-dim .home-nav {
   position: fixed;
   top: clamp(2.5rem, 9vh, 6.5rem);
   right: clamp(2rem, 6vw, 5.5rem);
-  z-index: 10;
+  z-index: 30;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -2568,6 +2568,12 @@ body.is-quote-video-dim .home-nav {
 
 .home-nav-email {
   position: relative;
+  z-index: 1;
+}
+
+.home-nav-email:hover,
+.home-nav-email:focus-visible {
+  z-index: 50;
 }
 
 .home-nav-email::before {
@@ -2577,9 +2583,10 @@ body.is-quote-video-dim .home-nav {
 .home-nav-email::after {
   content: attr(data-email);
   position: absolute;
-  right: calc(100% + 4px);
+  right: calc(100% + 6px);
   top: 50%;
   transform: translateY(-50%) translateX(4px);
+  z-index: 60;
   background-color: #262626;
   color: #e5e5e5;
   border-radius: 6px;
@@ -2866,19 +2873,19 @@ body.theme-light .home-avatar-wrap:focus-visible {
 
 @media (hover: hover) {
   .home-work-list:has(.home-work-item:hover) .home-work-item:not(:hover),
-  .home-work-list:has(.home-work-item:focus-within) .home-work-item:not(:focus-within) {
+  .home-work-list:has(.home-work-link:focus-visible) .home-work-item:not(:has(.home-work-link:focus-visible)) {
     filter: blur(3.5px);
     opacity: 0.35;
   }
 
   .home-work-item:hover .home-work-link,
-  .home-work-item:focus-within .home-work-link {
+  .home-work-item:has(.home-work-link:focus-visible) .home-work-link {
     color: #ffffff;
     background-color: rgba(255, 255, 255, 0.12);
   }
 
   .home-work-item:hover .home-work-meta,
-  .home-work-item:focus-within .home-work-meta {
+  .home-work-item:has(.home-work-link:focus-visible) .home-work-meta {
     opacity: 1;
   }
 }

@@ -544,26 +544,42 @@ function initHomeWorkPreviews() {
 
   const isTouchDevice = () => window.matchMedia('(hover: none)').matches || window.innerWidth <= 640;
 
+  const resetAllPreviews = () => {
+    items.forEach(item => item.classList.remove('is-preview-open'));
+    list.classList.remove('has-active-item');
+  };
+
   items.forEach(item => {
     const link = item.querySelector('.home-work-link');
     if (!link) return;
 
     link.addEventListener('click', (e) => {
-      if (!isTouchDevice()) return;
+      if (!isTouchDevice()) {
+        link.blur();
+        resetAllPreviews();
+        return;
+      }
 
       if (!item.classList.contains('is-preview-open')) {
         e.preventDefault();
         items.forEach(other => other.classList.remove('is-preview-open'));
         item.classList.add('is-preview-open');
         list.classList.add('has-active-item');
+      } else {
+        link.blur();
+        resetAllPreviews();
       }
     });
   });
 
+  window.addEventListener('focus', resetAllPreviews);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) resetAllPreviews();
+  });
+
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.home-work-item')) {
-      items.forEach(item => item.classList.remove('is-preview-open'));
-      list.classList.remove('has-active-item');
+      resetAllPreviews();
     }
   });
 }
