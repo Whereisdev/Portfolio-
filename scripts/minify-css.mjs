@@ -8,7 +8,7 @@ const css = fs.readFileSync(inputPath, 'utf8');
 const minified = css
   .replace(/\/\*[\s\S]*?\*\//g, '')
   .replace(/\s+/g, ' ')
-  .replace(/\s*([{}:;,>~+])\s*/g, '$1')
+  .replace(/\s*([{}:;,>~])\s*/g, '$1')
   .replace(/;}/g, '}')
   .trim();
 

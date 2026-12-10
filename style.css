@@ -2583,12 +2583,13 @@ body.is-quote-video-dim .home-nav {
 .home-nav-email::after {
   content: attr(data-email);
   position: absolute;
-  right: calc(100% + 6px);
+  right: 100%;
+  margin-right: 3px;
   top: 50%;
   transform: translateY(-50%) translateX(4px);
   z-index: 60;
   background-color: #262626;
-  color: #e5e5e5;
+  color: #f5f5f5;
   border-radius: 6px;
   padding: 0.34rem 0.68rem;
   font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
@@ -2602,17 +2603,15 @@ body.is-quote-video-dim .home-nav {
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-@media (hover: hover) {
-  .home-nav .home-nav-email:hover,
-  .home-nav .home-nav-email:focus-visible {
-    gap: 0;
-  }
+.home-nav .home-nav-email:hover,
+.home-nav .home-nav-email:focus-visible {
+  gap: 0;
+}
 
-  .home-nav .home-nav-email:hover::after,
-  .home-nav .home-nav-email:focus-visible::after {
-    opacity: 1;
-    transform: translateY(-50%) translateX(0);
-  }
+.home-nav .home-nav-email:hover::after,
+.home-nav .home-nav-email:focus-visible::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
 }
 
 @keyframes homeFadeIn {
