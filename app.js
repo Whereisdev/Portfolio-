@@ -1197,12 +1197,33 @@ function detectInitialLanguage() {
   try {
     const saved = localStorage.getItem('preferredLanguage');
     if (saved === 'fr' || saved === 'en') return saved;
-  } catch (e) {
-    // LocalStorage indisponible
+  } catch (e) { }
+
+  // Priorité au français si le navigateur est en français
+  const langs = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || ''];
+  if (langs.some((l) => typeof l === 'string' && l.toLowerCase().startsWith('fr'))) {
+    return 'fr';
   }
 
-  // Par défaut, le français est prioritaire selon la demande
-  return 'fr';
+  // Priorité au français si le fuseau horaire correspond à un pays francophone
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const francophoneTZ = [
+      'Africa/Bamako', 'Europe/Paris', 'Africa/Dakar', 'Africa/Abidjan',
+      'Africa/Douala', 'Africa/Kinshasa', 'Africa/Lubumbashi', 'Africa/Libreville',
+      'Africa/Niamey', 'Africa/Ouagadougou', 'Africa/Lome', 'Africa/Porto-Novo',
+      'Africa/Conakry', 'Africa/Brazzaville', 'Africa/Bangui', 'Africa/Ndjamena',
+      'Africa/Nouakchott', 'Africa/Tunis', 'Africa/Algiers', 'Africa/Casablanca',
+      'Europe/Brussels', 'Europe/Luxembourg', 'Europe/Monaco', 'America/Montreal'
+    ];
+    if (francophoneTZ.includes(tz)) {
+      return 'fr';
+    }
+  } catch (e) { }
+
+  return 'en';
 }
 
 function initI18n() {

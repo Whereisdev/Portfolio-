@@ -17,7 +17,10 @@ const translations = {
       tabAbout: "À propos",
       tabProjects: "Projets",
       tabSkills: "Compétences",
-      tabContact: "Contact"
+      tabContact: "Contact",
+      work: "Projets",
+      about: "À propos",
+      email: "Email"
     },
     home: {
       tabHeader: "DOSSIER DE CANDIDATURE — 2025",
@@ -36,7 +39,19 @@ const translations = {
       stripSub: "DES IDÉES CONCRÈTES, DU CODE EN PRODUCTION",
       p1desc: "Site vitrine de restaurant axé sur la valorisation de la marque et la clarté du menu.",
       p2desc: "Site vitrine pour studio d'architecture, structurant un portfolio de projets soigné.",
-      p3desc: "Site d'artisan couvreur optimisé pour la conversion et la demande de devis en ligne."
+      p3desc: "Site d'artisan couvreur optimisé pour la conversion et la demande de devis en ligne.",
+      greeting: "Salut, je suis Ibrahim Boré.",
+      rolePrefix: "Développeur logiciel originaire du ",
+      aspireLabel: "J'aspire à :",
+      quote1: "Comprendre comment les choses fonctionnent,",
+      quote2: "construire quelque chose d'utile,",
+      quote3: "et le partager au monde.",
+      selectedWork: "Projets sélectionnés",
+      seeWork: "Voir les projets"
+    },
+    work: {
+      backHome: "Accueil",
+      footerNote: "le meilleur reste à venir"
     },
     about: {
       docId: "DOSSIER PERSONNEL // N° 437",
@@ -148,7 +163,10 @@ const translations = {
       tabAbout: "About",
       tabProjects: "Projects",
       tabSkills: "Skills",
-      tabContact: "Contact"
+      tabContact: "Contact",
+      work: "Projets",
+      about: "À propos",
+      email: "Email"
     },
     home: {
       tabHeader: "APPLICATION CASE FILE — 2025",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T16:03:31.669Z",
+  "generatedAt": "2026-12-10T20:14:30.203Z",
   "projects": {
     "bio-archi": {
       "folder": "bio-archi",
@@ -7,9 +7,9 @@
       "media": [
         {
           "order": 1,
-          "type": "image",
+          "type": "video",
           "section": "Homepage",
-          "src": "projects/bio-archi/01-homepage.webp"
+          "src": "projects/bio-archi/01-homepage.mp4"
         }
       ]
     },
