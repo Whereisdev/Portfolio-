@@ -170,6 +170,15 @@ const WorkProjectsConfig = [
     composition: 'auto'
   },
   {
+    id: 'baara',
+    name: 'Baara',
+    folder: 'baara',
+    creator: 'Ibrahim Boré',
+    url: 'https://baara-web.onrender.com/',
+    status: 'in-progress',
+    composition: 'auto'
+  },
+  {
     id: 'couverture-vasseur',
     name: 'Couverture Vasseur',
     folder: 'couverture-vasseur',
