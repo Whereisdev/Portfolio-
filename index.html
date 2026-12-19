@@ -225,8 +225,8 @@
               <span data-i18n="nav.about">About</span>
             </button>
             <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ibore21@gmail.com" target="_blank"
-              rel="noopener noreferrer" class="home-nav-item home-nav-email"
-              data-email="ibore21@gmail.com" data-i18n="nav.email">Email</a>
+              rel="noopener noreferrer" class="home-nav-item home-nav-email" data-email="ibore21@gmail.com"
+              data-i18n="nav.email">Email</a>
             <a href="https://github.com/Whereisdev" target="_blank" rel="noopener noreferrer" class="home-nav-item">
               <svg class="home-nav-arrow" viewBox="0 0 24 24" width="13" height="13" fill="none" aria-hidden="true">
                 <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -255,9 +255,9 @@
               </button>
               <h1 class="home-intro" id="home-heading">
                 <span class="home-intro-name" data-i18n="home.greeting">Hi, I'm Ibrahim Boré.</span>
-                <span class="home-intro-role"><span data-i18n="home.rolePrefix">A software developer from </span><span class="home-mali-trigger"
-                    tabindex="0">Mali<svg class="home-mali-map" viewBox="0 0 100 100" width="28" height="28"
-                      aria-hidden="true">
+                <span class="home-intro-role"><span data-i18n="home.rolePrefix">A software developer from </span><span
+                    class="home-mali-trigger" tabindex="0">Mali<svg class="home-mali-map" viewBox="0 0 100 100"
+                      width="28" height="28" aria-hidden="true">
                       <path pathLength="1"
                         d="M38 9 L46 9 L74 34 L78 39 L83 41 L83 47 L88 47 L88 64 L84 68 L66 68 L56 74 L47 82 L42 91 L31 89 L26 80 L18 83 L13 75 L14 66 L44 66 Z" />
                     </svg></span>.</span>
@@ -319,7 +319,8 @@
             </div>
 
             <div class="home-see-work">
-              <button type="button" class="home-see-work-btn" data-tab="projects" data-i18n="home.seeWork">See work</button>
+              <button type="button" class="home-see-work-btn" data-tab="projects" data-i18n="home.seeWork">See
+                work</button>
             </div>
           </div>
         </div>
@@ -338,7 +339,7 @@
         <header class="work-topbar about-topbar">
           <button type="button" class="work-back-btn about-back-btn" data-tab="hello" aria-label="Back to Home">
             <span aria-hidden="true">←</span>
-            <span>Home</span>
+            <span data-i18n="work.backHome">Home</span>
           </button>
         </header>
 
@@ -348,39 +349,44 @@
               decoding="async">
             <div class="about-header-text">
               <h1 class="about-name" id="about-heading">Ibrahim Boré</h1>
-              <p class="about-meta">Full-Stack Developer · Bamako, Mali · Open to opportunities</p>
+              <p class="about-meta" data-i18n="about.metaLine">Full-Stack Developer · Bamako, Mali · Open to
+                opportunities</p>
             </div>
           </header>
 
-          <p class="about-bio">
+          <p class="about-bio" data-i18n="about.bioText">
             Self-taught software developer based in Bamako, Mali. I enjoy turning real-world needs into simple, useful,
             and thoughtfully engineered web and mobile applications—from frontend interfaces to APIs and databases.
           </p>
 
           <section class="about-section" aria-labelledby="about-journey-heading">
-            <h2 class="about-section-label" id="about-journey-heading">Journey</h2>
+            <h2 class="about-section-label" id="about-journey-heading" data-i18n="about.journeyLabel">Journey</h2>
             <ul class="about-timeline">
               <li class="about-timeline-item">
                 <span class="about-timeline-date">2023 – 2024</span>
                 <div class="about-timeline-body">
-                  <h3 class="about-timeline-title">Web Foundations</h3>
-                  <p class="about-timeline-desc">Rigorous learning of HTML5, CSS3, JavaScript ES6+, and first standalone
+                  <h3 class="about-timeline-title" data-i18n="about.step1Title">Web Foundations</h3>
+                  <p class="about-timeline-desc" data-i18n="about.step1Desc">Rigorous learning of HTML5, CSS3,
+                    JavaScript ES6+, and first standalone
                     projects without frameworks.</p>
                 </div>
               </li>
               <li class="about-timeline-item">
                 <span class="about-timeline-date">2024 – 2025</span>
                 <div class="about-timeline-body">
-                  <h3 class="about-timeline-title">Full-Stack &amp; Production Projects</h3>
-                  <p class="about-timeline-desc">Building complete applications with React, Next.js, React Native,
+                  <h3 class="about-timeline-title" data-i18n="about.step2Title">Full-Stack &amp; Production Projects
+                  </h3>
+                  <p class="about-timeline-desc" data-i18n="about.step2Desc">Building complete applications with React,
+                    Next.js, React Native,
                     Node.js, PHP, and REST APIs.</p>
                 </div>
               </li>
               <li class="about-timeline-item">
                 <span class="about-timeline-date">2025 →</span>
                 <div class="about-timeline-body">
-                  <h3 class="about-timeline-title">Next Step: Collaborating on Product</h3>
-                  <p class="about-timeline-desc">Contributing to meaningful products alongside experienced engineers and
+                  <h3 class="about-timeline-title" data-i18n="about.step3Title">Next Step: Collaborating on Product</h3>
+                  <p class="about-timeline-desc" data-i18n="about.step3Desc">Contributing to meaningful products
+                    alongside experienced engineers and
                     growing every day.</p>
                 </div>
               </li>
@@ -388,17 +394,18 @@
           </section>
 
           <section class="about-section" aria-labelledby="about-focus-heading">
-            <h2 class="about-section-label" id="about-focus-heading">Currently</h2>
+            <h2 class="about-section-label" id="about-focus-heading" data-i18n="about.currentlyLabel">Currently</h2>
             <ul class="about-list">
-              <li>Building and refining personal products and client websites.</li>
-              <li>Deepening backend architecture skills with Node.js, Express, REST APIs, and databases.</li>
-              <li>Strengthening TypeScript, testing, and software architecture fundamentals.</li>
-              <li>Open to internships, apprenticeships, or junior developer roles.</li>
+              <li data-i18n="about.chk1">Building and refining personal products and client websites.</li>
+              <li data-i18n="about.chk2">Deepening backend architecture skills with Node.js, Express, REST APIs, and
+                databases.</li>
+              <li data-i18n="about.chk3">Strengthening TypeScript, testing, and software architecture fundamentals.</li>
+              <li data-i18n="about.chk4">Open to internships, apprenticeships, or junior developer roles.</li>
             </ul>
           </section>
 
           <section class="about-section" aria-labelledby="about-stack-heading">
-            <h2 class="about-section-label" id="about-stack-heading">Tools &amp; Stack</h2>
+            <h2 class="about-section-label" id="about-stack-heading" data-i18n="about.stackLabel">Tools &amp; Stack</h2>
             <ul class="about-pills">
               <li class="about-pill">HTML5</li>
               <li class="about-pill">CSS3</li>
@@ -415,8 +422,10 @@
           </section>
 
           <footer class="about-footer">
-            <button type="button" class="about-footer-btn" data-tab="hello">← Home</button>
-            <button type="button" class="about-footer-btn" data-tab="projects">Work →</button>
+            <button type="button" class="about-footer-btn" data-tab="hello" data-i18n="about.backHomeBtn">←
+              Home</button>
+            <button type="button" class="about-footer-btn" data-tab="projects" data-i18n="about.goWorkBtn">Work
+              →</button>
           </footer>
         </div>
       </section>
@@ -429,7 +438,7 @@
         <header class="work-topbar">
           <button type="button" class="work-back-btn" data-tab="hello" aria-label="Back to Home">
             <span aria-hidden="true">←</span>
-            <span>Home</span>
+            <span data-i18n="work.backHome">Home</span>
           </button>
           <h1 class="sr-only" id="projects-heading">Work</h1>
         </header>
@@ -441,7 +450,7 @@
               class="work-footer-dots">...</span></p>
           <button type="button" class="work-footer-home-btn" data-tab="hello" aria-label="Back to Home">
             <span aria-hidden="true">←</span>
-            <span>Home</span>
+            <span data-i18n="work.backHome">Home</span>
           </button>
         </footer>
       </section>
@@ -663,8 +672,8 @@
                   <span>github.com/Whereisdev</span>
                 </a>
 
-                <a href="https://www.linkedin.com/in/ibrahim-bor%C3%A9-a85264219" target="_blank" rel="noopener noreferrer"
-                  class="channel-link">
+                <a href="https://www.linkedin.com/in/ibrahim-bor%C3%A9-a85264219" target="_blank"
+                  rel="noopener noreferrer" class="channel-link">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
                     <path
                       d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />

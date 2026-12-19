@@ -87,7 +87,14 @@ const translations = {
       chk2: "J'approfondis mes compétences back-end (Node.js, Express, architecture REST et bases de données).",
       chk3: "Je renforce ma maîtrise de TypeScript, des tests unitaires et de l'architecture logicielle.",
       chk4: "Je recherche activement une opportunité de stage, d'alternance ou un premier poste de développeur.",
-      btnViewProjects: "Consulter le tableau d'enquête des projets"
+      btnViewProjects: "Consulter le tableau d'enquête des projets",
+      metaLine: "Développeur Full-Stack · Bamako, Mali · Ouvert aux opportunités",
+      bioText: "Développeur logiciel autodidacte basé à Bamako, Mali. J'aime transformer des besoins réels en applications web et mobiles simples, utiles et soigneusement conçues — des interfaces front-end aux API et bases de données.",
+      journeyLabel: "Parcours",
+      currentlyLabel: "En ce moment",
+      stackLabel: "Outils & Stack",
+      backHomeBtn: "← Accueil",
+      goWorkBtn: "Projets →"
     },
     projects: {
       indexTitle: "INDEX DES PROJETS",
@@ -221,7 +228,14 @@ const translations = {
       chk2: "Deepening backend capabilities (Node.js, Express, REST architectures and databases).",
       chk3: "Consolidating TypeScript, automated unit/integration testing and software design patterns.",
       chk4: "Actively seeking a junior developer position, apprenticeship, or internship opportunity.",
-      btnViewProjects: "View projects investigation board"
+      btnViewProjects: "View projects investigation board",
+      metaLine: "Full-Stack Developer · Bamako, Mali · Open to opportunities",
+      bioText: "Self-taught software developer based in Bamako, Mali. I enjoy turning real-world needs into simple, useful, and thoughtfully engineered web and mobile applications—from frontend interfaces to APIs and databases.",
+      journeyLabel: "Journey",
+      currentlyLabel: "Currently",
+      stackLabel: "Tools & Stack",
+      backHomeBtn: "← Home",
+      goWorkBtn: "Work →"
     },
     projects: {
       indexTitle: "PROJECTS INDEX",

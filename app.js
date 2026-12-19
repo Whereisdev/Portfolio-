@@ -456,7 +456,13 @@ function initWorkFooterReveal() {
   const footer = note ? note.closest('.work-footer') : null;
   if (!note || !footer) return;
 
-  const words = ['the', 'best', 'is', 'yet', 'to', 'come', '...'];
+  const rawNote =
+    (typeof translations !== 'undefined' &&
+      translations[AppState.currentLang] &&
+      translations[AppState.currentLang].work &&
+      translations[AppState.currentLang].work.footerNote) ||
+    'the best is yet to come';
+  const words = [...rawNote.split(/\s+/), '...'];
   note.innerHTML = '';
 
   let charIndex = 0;
