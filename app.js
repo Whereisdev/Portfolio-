@@ -165,7 +165,7 @@ const WorkProjectsConfig = [
     name: 'SushiTime',
     folder: 'sushitime',
     creator: 'Ibrahim Boré',
-    url: 'https://sushimebko.vercel.app',
+    url: 'https://sushitimebko.vercel.app',
     status: 'completed',
     composition: 'auto'
   },
